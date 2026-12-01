@@ -331,7 +331,9 @@
     .suit-head { grid-template-columns:1fr; }
   }
   @media (max-width:600px) {
-    .nav nav a:not(.gh), .nav nav .dd { display:none; }
+    .nav nav > a:not(.gh), .nav nav .dd:not(.apps) { display:none; }
+    .dd.apps { position:static; } .dd.apps .dd-menu { left:16px !important; right:16px !important; min-width:0 !important; top:62px !important; }
+    .nav nav { gap:16px; }
     .hero { padding:56px 0 64px; }
     .now { flex-direction:column; gap:2px; }
     .now span { white-space:normal; }
@@ -350,6 +352,10 @@
     .chip { font-size:12.5px; gap:10px; padding-left:12px; } .chip-act em { display:none; }
     .hero h1 { font-size:40px; }
   }
+  .dd-btn.is-here { color:var(--text); }
+  .dd.apps .dd-menu { left:auto; right:-16px; min-width:300px; }
+  .dd-menu a i.ic { background:none; } .dd-menu a i.ic img { width:28px; height:28px; border-radius:7px; } .dd-menu a i.mk { background:var(--card); } .dd-menu a i.mk img { width:22px; height:22px; border-radius:0; }
+  .dd-menu a[aria-current="page"] { background:var(--panel-2); box-shadow:inset 3px 0 0 var(--spark); }
   .navlink { color:var(--muted); text-decoration:none; font-weight:600; padding:6px 10px; }
   .navlink:hover { color:var(--text); }
   .kw { display:grid; grid-template-columns:1.2fr .8fr; gap:44px; align-items:center; }
@@ -386,7 +392,7 @@
     <nav>
       <a href="/#ui">UI</a>
       <a href="/#audio">Audio</a>
-      <a class="navlink is-here" href="/keepwatch/" aria-current="page">Keepwatch</a>
+      <div class="dd apps"><button type="button" class="dd-btn is-here" aria-expanded="false" aria-haspopup="true">Apps<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3"/></svg></button><div class="dd-menu" role="menu"><a role="menuitem" href="/keepwatch/" class="app kw" aria-current="page"><i class="ic"><img src="/keepwatch/img/icon.svg" width="28" height="28" alt=""></i><span><b>Keepwatch</b><small>Keep your Mac awake for AI agents</small></span></a><a role="menuitem" href="/perch/" class="app perch"><i class="ic mk"><img src="/perch/img/mark.svg" width="22" height="22" alt=""></i><span><b>Perch</b><small>A tiny 3D pet for your screen</small></span></a></div></div>
       <a href="#tour">Tour</a>
       <a class="gh" href="https://github.com/AgentSkillDeck/keepwatch"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a>
     </nav>
@@ -601,6 +607,15 @@
 
 <script>
   requestAnimationFrame(() => setTimeout(() => document.getElementById('fan').classList.add('dealt'), 120));
+
+  document.querySelectorAll('.dd').forEach((d) => {
+    const btn = d.querySelector('.dd-btn');
+    const set = (open) => { d.classList.toggle('open', open); btn.setAttribute('aria-expanded', String(open)); };
+    btn.addEventListener('click', (e) => { e.stopPropagation(); const open = !d.classList.contains('open'); document.querySelectorAll('.dd.open').forEach((o) => o !== d && o.classList.remove('open')); set(open); if (open) d.querySelector('.dd-menu a').focus(); });
+    d.addEventListener('keydown', (e) => { if (e.key === 'Escape') { set(false); btn.focus(); } });
+    d.querySelectorAll('.dd-menu a').forEach((a) => a.addEventListener('click', () => set(false)));
+  });
+  document.addEventListener('click', () => document.querySelectorAll('.dd.open').forEach((d) => { d.classList.remove('open'); d.querySelector('.dd-btn').setAttribute('aria-expanded', 'false'); }));
 
   const nav = document.querySelector('.nav');
   addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 8), { passive: true });

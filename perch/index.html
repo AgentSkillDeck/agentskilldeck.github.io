@@ -1,0 +1,726 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Perch: a 3D desktop pet for macOS, Windows and Linux</title>
+<meta name="description" content="Perch is a free 3D desktop pet for macOS, Windows and Linux. Tap, feed and talk to it, and it tells you when Claude Code or Codex finishes. Beta.">
+<link rel="canonical" href="https://agentskilldeck.github.io/perch/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AgentSkillDeck">
+<meta property="og:url" content="https://agentskilldeck.github.io/perch/">
+<meta property="og:title" content="Perch: a tiny 3D pet that lives on your screen">
+<meta property="og:description" content="A free desktop pet for macOS, Windows and Linux. Nine pets, tricks, feeding, chat, and a nudge when Claude Code or Codex finishes. Beta.">
+<meta property="og:image" content="https://agentskilldeck.github.io/perch/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Perch logo and a line-up of its nine 3D pets">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Perch: a tiny 3D pet that lives on your screen">
+<meta name="twitter:description" content="Nine 3D pets for macOS, Windows and Linux that react to Claude Code and Codex. Free. Beta.">
+<meta name="twitter:image" content="https://agentskilldeck.github.io/perch/img/og.jpg">
+<meta name="theme-color" content="#0b0f17">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/icon-256.png">
+<link rel="icon" href="img/icon-48.png" type="image/png" sizes="48x48">
+<link rel="preload" as="image" href="img/hero-poster.png" fetchpriority="high">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://agentskilldeck.github.io/perch/#app",
+      "name": "Perch",
+      "description": "A tiny 3D desktop pet for macOS, Windows and Linux. It has needs and moods, reacts when Claude Code, Codex and other coding agents finish, and taps you on the shoulder when the microphone or camera turns on. Beta; tested on macOS only so far.",
+      "applicationCategory": "LifestyleApplication",
+      "operatingSystem": "macOS, Windows, Linux",
+      "softwareVersion": "0.1.0-beta.1",
+      "url": "https://agentskilldeck.github.io/perch/",
+      "downloadUrl": "https://github.com/AgentSkillDeck/perch/releases/latest",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "image": "https://agentskilldeck.github.io/perch/img/icon-256.png",
+      "screenshot": [
+        "https://agentskilldeck.github.io/perch/img/hero-poster.png",
+        "https://agentskilldeck.github.io/perch/img/chat-dark.webp",
+        "https://agentskilldeck.github.io/perch/img/agent-waiting.webp",
+        "https://agentskilldeck.github.io/perch/img/mic-on.webp"
+      ],
+      "codeRepository": "https://github.com/AgentSkillDeck/perch",
+      "sameAs": [
+        "https://github.com/AgentSkillDeck/perch"
+      ],
+      "publisher": {
+        "@id": "https://agentskilldeck.github.io/#org"
+      },
+      "featureList": [
+        "Nine 3D pets with their own moves, voices and moods",
+        "Tap tricks, squish, petting, bonks and a throwable pet",
+        "Stress relief: breathe with me and bubble wrap",
+        "Feeding with a favourite, an okay snack and a food it dislikes",
+        "Chat by keyboard or push-to-talk voice; offline lines by default",
+        "Reacts to Claude Code, Codex, Gemini CLI, Aider, OpenCode and other agents",
+        "Mic and camera watch, shy in meetings, and occasional btw infos",
+        "Custom pets from a rigged glTF or GLB model",
+        "No network unless you turn on smart replies or the voice model download"
+      ]
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://agentskilldeck.github.io/#org",
+      "name": "AgentSkillDeck",
+      "url": "https://agentskilldeck.github.io/",
+      "logo": "https://agentskilldeck.github.io/brand/avatar.png",
+      "sameAs": [
+        "https://github.com/AgentSkillDeck"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://agentskilldeck.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Perch",
+          "item": "https://agentskilldeck.github.io/perch/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Does Perch send anything off my computer?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Not by default. Perch makes no network requests unless you turn on smart replies, which use an AI tool you already have, or download the local voice model once. Detecting your coding agents reads the local process list every 5 seconds and sends nothing anywhere."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which coding agents does Perch notice?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Claude Code, Codex, Gemini CLI, Aider, OpenCode, Goose, Amp, Cursor Agent, Qwen Code and Crush. It looks at process names, arguments and CPU, and where readable the working folder."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does Perch work on Windows and Linux?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The builds compile in CI, but Perch has only been run on macOS so far. Treat Windows and Linux as untested beta."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<style>
+  :root {
+    --ink:#0b0f17; --ink-2:#0f1522; --panel:#121a2a; --panel-2:#172137; --line:#222c40; --line-2:#2e3a55;
+    --text:#f3f4f6; --muted:#a3acbd; --dim:#6f7a90;
+    --card:#f3f4f6; --card-ink:#111827; --card-muted:#4b5563;
+    --deck:#3d4e78; --deck-2:#6077a8; --spark:#ffb224; --spark-ink:#1a1204;
+    --ok:#4ade80;
+    --mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    --r:14px;
+  }
+  * { box-sizing:border-box; }
+  html { scroll-behavior:smooth; overflow-x:clip; }
+  .hero .wrap > *, .skills > *, .proof > *, .script-row > *, .studio > *, .suit-head > * { min-width:0; }
+  body { margin:0; background:var(--ink); color:var(--text); font:17px/1.6 var(--sans); -webkit-font-smoothing:antialiased; }
+  a { color:inherit; }
+  img, video { display:block; max-width:100%; }
+  code { font-family:var(--mono); font-size:.92em; background:var(--panel-2); border:1px solid var(--line); padding:1px 6px; border-radius:6px; }
+  .wrap { max-width:1160px; margin:0 auto; padding:0 24px; }
+  .eyebrow { font:600 12px/1 var(--sans); letter-spacing:.14em; text-transform:uppercase; color:var(--deck-2); }
+  h2 { font-size:clamp(28px, 4vw, 40px); line-height:1.15; letter-spacing:-.02em; margin:12px 0 12px; }
+  .lede { color:var(--muted); max-width:640px; margin:0 0 36px; font-size:18px; }
+  :focus-visible { outline:2px solid var(--spark); outline-offset:3px; border-radius:6px; }
+
+  /* nav */
+  .nav { position:sticky; top:0; z-index:20; background:rgba(11,15,23,.82); backdrop-filter:saturate(140%) blur(10px); border-bottom:1px solid transparent; }
+  .nav.scrolled { border-bottom-color:var(--line); }
+  .nav .wrap { display:flex; align-items:center; justify-content:space-between; height:64px; }
+  .brand { display:flex; align-items:center; gap:10px; text-decoration:none; font-weight:650; letter-spacing:-.01em; }
+  .brand b { font-weight:750; }
+  .brand span { color:var(--muted); font-weight:450; } .brand span b { color:var(--text); }
+  .nav nav { display:flex; align-items:center; gap:26px; font-size:15px; }
+  .nav nav a { color:var(--muted); text-decoration:none; }
+  .nav nav a:hover { color:var(--text); }
+  .dd { position:relative; }
+  .dd-btn { all:unset; cursor:pointer; color:var(--muted); display:inline-flex; align-items:center; gap:5px; font-size:15px; }
+  .dd-btn:hover, .dd.open .dd-btn { color:var(--text); }
+  .dd-btn:focus-visible { outline:2px solid var(--spark); outline-offset:4px; border-radius:6px; }
+  .chev { width:12px; height:12px; fill:none; stroke:currentColor; stroke-width:1.6; transition:transform .2s; }
+  .dd.open .chev { transform:rotate(180deg); }
+  .dd-menu { position:absolute; top:calc(100% + 14px); left:-16px; min-width:320px; background:#0d1220; border:1px solid var(--line-2); border-radius:14px; padding:8px; box-shadow:0 24px 48px -16px rgba(0,0,0,.8); opacity:0; transform:translateY(-6px); pointer-events:none; transition:opacity .15s, transform .15s; }
+  .dd-menu::before { content:""; position:absolute; top:-16px; left:0; right:0; height:16px; }
+  .dd.open .dd-menu { opacity:1; transform:none; pointer-events:auto; }
+  @media (hover:hover) { .dd:hover .dd-menu { opacity:1; transform:none; pointer-events:auto; } .dd:hover .chev { transform:rotate(180deg); } .dd:hover .dd-btn { color:var(--text); } }
+  .dd-menu a { display:flex; gap:12px; align-items:flex-start; padding:10px 12px; border-radius:10px; text-decoration:none; color:var(--text); }
+  .dd-menu a:hover, .dd-menu a:focus-visible { background:var(--panel-2); outline:none; }
+  .dd-menu a i { font-style:normal; width:28px; height:28px; flex:none; display:grid; place-items:center; border-radius:7px; background:var(--card); font-size:13px; }
+  .dd-menu a.ui i { color:#2f3f68; } .dd-menu a.audio i { color:#c2410c; }
+  .dd-menu b { display:block; font:600 14px var(--mono); }
+  .dd-menu small { display:block; color:var(--dim); font-size:13px; margin-top:1px; }
+  .dd-menu .dd-listen { border-top:1px solid var(--line); border-radius:0 0 10px 10px; margin-top:4px; }
+  .dd-menu .dd-listen i { background:var(--spark); }
+  .dd-menu .dd-listen svg { width:12px; height:12px; fill:var(--spark-ink); }
+  .dd-menu .dd-all { display:block; font-size:13px; color:var(--deck-2); padding:8px 12px 10px; border-bottom:1px solid var(--line); border-radius:10px 10px 0 0; margin-bottom:4px; }
+  .skill-index { display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:12px; margin:0 0 28px; }
+  .skill-index a { display:grid; grid-template-columns:auto 1fr; column-gap:12px; align-items:center; text-decoration:none; background:var(--card); color:var(--card-ink); border-radius:12px; padding:12px 14px; box-shadow:0 10px 24px -14px rgba(0,0,0,.8); transition:transform .2s, box-shadow .2s; }
+  .skill-index a:hover { transform:translateY(-3px); box-shadow:0 16px 30px -14px rgba(0,0,0,.9), 0 0 0 2px var(--spark) inset; }
+  .skill-index i { grid-row:span 2; font-style:normal; font-size:20px; }
+  .skill-index a.ui i { color:#2f3f68; } .skill-index a.audio i { color:#c2410c; }
+  .skill-index b { font:700 14px var(--mono); }
+  .skill-index small { color:var(--card-muted); font-size:12.5px; line-height:1.3; }
+  .gh { display:inline-flex; align-items:center; gap:8px; border:1px solid var(--line-2); padding:7px 12px; border-radius:10px; color:var(--text) !important; }
+  .gh svg { width:16px; height:16px; fill:currentColor; }
+
+  /* terminal */
+  .term { background:#0a0e16; border:1px solid var(--line-2); border-radius:var(--r); box-shadow:0 30px 60px -30px rgba(0,0,0,.8), 0 0 0 1px rgba(255,255,255,.02) inset; overflow:hidden; text-align:left; }
+  .term-bar { display:flex; align-items:center; gap:8px; padding:11px 14px; background:#111725; border-bottom:1px solid var(--line); }
+  .dots { display:flex; gap:7px; }
+  .dots i { width:11px; height:11px; border-radius:50%; background:#3a4256; display:block; }
+  .dots i:nth-child(1){ background:#ff5f57; } .dots i:nth-child(2){ background:#febc2e; } .dots i:nth-child(3){ background:#28c840; }
+  .term-title { flex:1; text-align:center; font:500 12.5px var(--mono); color:var(--dim); margin-right:40px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .copy { font:500 12px var(--sans); color:var(--muted); background:var(--panel-2); border:1px solid var(--line-2); border-radius:8px; padding:5px 10px; cursor:pointer; }
+  .copy:hover { color:var(--text); }
+  .copy.done { color:var(--ok); border-color:#245c3a; }
+  .term pre { margin:0; padding:18px 20px 20px; font:14px/1.75 var(--mono); color:#d7dce6; overflow-x:auto; white-space:pre; }
+  .term .p { color:var(--spark); user-select:none; }
+  .term .c { color:var(--dim); }
+  .term .k { color:#9db4ff; }
+  .term .s { color:#f5c97a; }
+  .term .b { color:var(--text); font-weight:700; }
+  .term .g { color:var(--ok); }
+  .term .u { color:#7dd3fc; }
+
+  /* hero */
+  .hero { position:relative; overflow:hidden; padding:72px 0 88px; }
+  .hero::before { content:""; position:absolute; inset:-20% -10% auto; height:720px; background:radial-gradient(600px 360px at 72% 40%, rgba(96,119,168,.28), transparent 70%), radial-gradient(500px 300px at 20% 10%, rgba(255,178,36,.07), transparent 70%); pointer-events:none; }
+  .hero .wrap { position:relative; display:grid; grid-template-columns:1.05fr .95fr; gap:56px; align-items:center; }
+  .hero h1 { font-size:clamp(40px, 6vw, 68px); line-height:1.02; letter-spacing:-.035em; margin:18px 0 20px; font-weight:780; }
+  .hero h1 em { font-style:normal; color:var(--spark); }
+  .hero p.sub { color:var(--muted); font-size:19px; max-width:520px; margin:0 0 32px; }
+  .hero .term { max-width:560px; }
+  .hero-meta { display:flex; flex-wrap:wrap; gap:10px 22px; margin-top:22px; color:var(--dim); font-size:14px; }
+  .hero-meta span::before { content:"✦ "; color:var(--spark); }
+
+  /* the fan */
+  .fan { position:relative; height:470px; }
+  .pcard { all:unset; box-sizing:border-box; position:absolute; left:50%; bottom:30px; width:226px; height:316px; margin-left:-113px; border-radius:16px; background:var(--card); color:var(--card-ink); cursor:pointer;
+    box-shadow:0 24px 48px -18px rgba(0,0,0,.7), 0 0 0 1px rgba(0,0,0,.08) inset; transform-origin:50% 165%; padding:40px 30px 44px; display:flex; flex-direction:column; align-items:center; text-align:center;
+    transition:transform .5s cubic-bezier(.2,.8,.2,1), box-shadow .3s; font-family:var(--sans); }
+  .pcard::before { content:""; position:absolute; inset:9px; border:1px solid rgba(17,24,39,.12); border-radius:10px; pointer-events:none; }
+  .pcard.ui { --suit:#2f3f68; } .pcard.audio { --suit:#c2410c; }
+  .pcard.audio::before { border-color:rgba(194,65,12,.22); } .pcard.ui::before { border-color:rgba(47,63,104,.2); }
+  .idx { position:absolute; top:15px; left:16px; display:flex; flex-direction:row; align-items:center; gap:5px; line-height:1; color:var(--suit); }
+  .idx b { font:800 13px/1 var(--mono); letter-spacing:-.01em; }
+  .idx i { font-style:normal; font-size:13px; }
+  .pcard.rev .idx:not(.bottom) { flex-direction:row-reverse; }
+  .idx.bottom { top:auto; left:auto; bottom:14px; right:15px; transform:rotate(180deg); }
+  .pcard.rev .idx { left:auto; right:15px; } .pcard.rev .idx.bottom { right:auto; left:15px; }
+  .pcard .glyph { flex:1; display:grid; place-items:center; color:var(--suit); }
+  .pcard .glyph svg { width:70px; height:70px; stroke:currentColor; }
+  .pcard h3 { margin:0; font:700 17px/1.2 var(--mono); letter-spacing:-.01em; }
+  .pcard p { margin:5px 0 0; font-size:13px; line-height:1.35; color:var(--card-muted); }
+  .cmd { margin-top:12px; font-size:11.5px !important; display:inline-flex; align-items:center; gap:6px; font:600 12px var(--mono); color:var(--suit); background:rgba(17,24,39,.06); border:1px dashed color-mix(in srgb, var(--suit) 45%, transparent); border-radius:8px; padding:5px 9px; }
+  .cmd code { all:unset; }
+  .cmd svg { width:13px; height:13px; fill:none; stroke:currentColor; stroke-width:2; }
+  .pcard:hover, .pcard:focus-visible { box-shadow:0 34px 60px -18px rgba(0,0,0,.85), 0 0 0 2px var(--spark) inset; }
+  .pcard.copied .cmd { color:#166534; border-color:#16a34a; border-style:solid; background:#dcfce7; }
+  .fan .pcard { transform:rotate(var(--rot)) translateY(var(--lift, 0)); }
+  .fan .pcard:not(.front) h3, .fan .pcard:not(.front) p, .fan .pcard:not(.front) .cmd { opacity:0; transition:opacity .25s; }
+  @media (hover:hover) { .fan .pcard:hover, .fan .pcard:focus-visible { --lift:-26px; z-index:10 !important; } .fan .pcard:hover h3, .fan .pcard:hover p, .fan .pcard:hover .cmd, .fan .pcard:focus-visible h3, .fan .pcard:focus-visible p, .fan .pcard:focus-visible .cmd { opacity:1; } }
+  .toast { position:fixed; left:50%; bottom:24px; transform:translate(-50%, 20px); opacity:0; pointer-events:none; z-index:50; background:var(--card); color:var(--card-ink); border-radius:12px; padding:11px 16px; font-size:14.5px; box-shadow:0 20px 40px -12px rgba(0,0,0,.7); transition:opacity .2s, transform .2s; display:flex; gap:12px; align-items:center; white-space:nowrap; }
+  .toast.show { opacity:1; transform:translate(-50%, 0); pointer-events:auto; }
+  .toast code { background:#e5e7eb; border:0; color:var(--card-ink); }
+  .toast a { color:var(--deck); font-weight:650; }
+  @media (prefers-reduced-motion:no-preference) {
+    .js .fan:not(.dealt) .pcard { transform:rotate(0deg) translateY(20px); }
+  }
+
+  /* sections */
+  section, .skill { scroll-margin-top:80px; }
+  section { padding:96px 0; border-top:1px solid var(--line); }
+  .suit-head { display:grid; grid-template-columns:1fr auto; gap:24px; align-items:end; margin-bottom:36px; }
+  .suit-head .lede { margin:0; }
+  .chip { all:unset; box-sizing:border-box; cursor:pointer; display:inline-flex; align-items:center; gap:14px; font:500 14px var(--mono); padding:10px 10px 10px 16px; border-radius:12px; background:#0a0e16; border:1px solid var(--line-2); color:#d7dce6; white-space:nowrap; transition:border-color .2s, background .2s; }
+  .chip code { all:unset; }
+  .chip .p { color:var(--spark); margin-right:4px; }
+  .chip b { color:var(--spark); font-weight:600; }
+  .chip-act { display:inline-flex; align-items:center; gap:6px; font:600 12px var(--sans); color:var(--muted); background:var(--panel-2); border:1px solid var(--line-2); border-radius:8px; padding:6px 10px; }
+  .chip-act svg { width:13px; height:13px; fill:none; stroke:currentColor; stroke-width:2; }
+  .chip-act em { font-style:normal; }
+  .chip:hover { border-color:var(--deck-2); } .chip:hover .chip-act { color:var(--text); }
+  .chip.done { border-color:#245c3a; } .chip.done .chip-act { color:var(--ok); border-color:#245c3a; }
+
+  .skills { display:grid; grid-template-columns:repeat(2, 1fr); gap:18px; }
+  .skill { background:linear-gradient(180deg, var(--panel), var(--ink-2)); border:1px solid var(--line); border-radius:18px; padding:24px; display:flex; flex-direction:column; gap:14px; }
+  .skill header { display:flex; align-items:center; gap:12px; }
+  .skill header .ico { width:40px; height:40px; border-radius:10px; display:grid; place-items:center; background:var(--card); color:var(--card-ink); flex:none; }
+  .skill header .ico svg { width:22px; height:22px; }
+  #audio .skill header .ico { color:#c2410c; } #ui .skill header .ico { color:#2f3f68; }
+  .skill h3 { margin:0; font:700 18px var(--mono); }
+  .skill .what { color:var(--muted); margin:0; font-size:15.5px; }
+  .say { position:relative; background:var(--panel-2); border:1px solid var(--line-2); border-radius:14px 14px 14px 4px; padding:12px 14px 12px 40px; font-size:15px; }
+  .say::before { content:""; position:absolute; left:14px; top:15px; width:16px; height:16px; border-radius:50%; background:linear-gradient(135deg, var(--deck-2), var(--deck)); }
+  .say small { display:block; color:var(--dim); font:600 11px var(--sans); letter-spacing:.1em; text-transform:uppercase; margin-bottom:2px; }
+  .does { list-style:none; margin:0; padding:0; display:grid; gap:7px; font-size:14.5px; color:var(--muted); }
+  .does li { padding-left:22px; position:relative; }
+  .does li::before { content:""; position:absolute; left:2px; top:.55em; width:9px; height:9px; transform:rotate(45deg); background:var(--spark); border-radius:2px; }
+
+  .proof { display:grid; grid-template-columns:1fr 1fr; gap:18px; margin-top:18px; }
+  .proof .term pre { font-size:13px; line-height:1.7; }
+  .proof-note { color:var(--dim); font-size:14px; margin:10px 2px 0; }
+
+  /* studio player */
+  .studio { display:grid; grid-template-columns:1fr 330px; background:#0a0e16; border:1px solid var(--line-2); border-radius:20px; overflow:hidden; box-shadow:0 50px 90px -40px rgba(0,0,0,.9); }
+  .studio .term-bar { grid-column:1 / -1; }
+  .stage { position:relative; background:#000; aspect-ratio:16/9; }
+  .stage video { width:100%; height:100%; object-fit:cover; }
+  .now { padding:14px 18px; display:flex; justify-content:space-between; gap:12px; align-items:baseline; border-top:1px solid var(--line); background:#0d1220; }
+  .now b { font-size:16px; }
+  .now span { color:var(--dim); font-size:13.5px; font-family:var(--mono); white-space:nowrap; }
+  .playlist { border-left:1px solid var(--line); max-height:100%; overflow-y:auto; background:#0d1220; display:flex; flex-direction:column; }
+  .playlist h4 { margin:0; padding:14px 18px 10px; font:600 11px var(--sans); letter-spacing:.14em; text-transform:uppercase; color:var(--dim); }
+  .track { all:unset; box-sizing:border-box; cursor:pointer; display:grid; grid-template-columns:64px 1fr; gap:12px; align-items:center; padding:10px 18px; border-top:1px solid var(--line); }
+  .track img { width:64px; height:36px; object-fit:cover; border-radius:6px; opacity:.75; }
+  .track b { display:block; font-size:14px; font-weight:600; line-height:1.3; }
+  .track span { display:block; color:var(--dim); font-size:12.5px; }
+  .track:hover { background:var(--panel); }
+  .track[aria-current="true"] { background:var(--panel-2); box-shadow:inset 3px 0 0 var(--spark); }
+  .track[aria-current="true"] img { opacity:1; }
+  .track:focus-visible { outline:2px solid var(--spark); outline-offset:-2px; }
+
+  .script-row { display:grid; grid-template-columns:1.2fr .8fr; gap:18px; margin-top:18px; }
+  .facts { display:grid; gap:12px; align-content:start; }
+  .fact { background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:16px 18px; }
+  .fact b { display:block; font-size:15.5px; margin-bottom:2px; }
+  .fact span { color:var(--muted); font-size:14.5px; }
+
+  /* principles */
+  .principles { display:grid; grid-template-columns:repeat(4, 1fr); gap:18px; }
+  .principle { border-top:2px solid var(--deck-2); padding-top:18px; }
+  .principle b { display:block; font-size:18px; margin-bottom:6px; }
+  .principle p { margin:0; color:var(--muted); font-size:15px; }
+
+  /* close */
+  .close { text-align:center; }
+  .close .term { max-width:640px; margin:0 auto; }
+  .close .lede { margin:0 auto 32px; }
+  .btns { display:flex; justify-content:center; gap:12px; margin-top:28px; flex-wrap:wrap; }
+  .btn { display:inline-flex; align-items:center; gap:8px; padding:12px 20px; border-radius:12px; font-weight:650; text-decoration:none; }
+  .btn.primary { background:var(--spark); color:var(--spark-ink); }
+  .btn.ghost { border:1px solid var(--line-2); }
+  footer a#versions { color:var(--muted); text-decoration:none; font-family:var(--mono); font-size:13px; } footer a#versions:hover { color:var(--text); }
+  footer { border-top:1px solid var(--line); padding:32px 0 48px; color:var(--dim); font-size:14px; }
+  footer .wrap { display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap; }
+
+  @media (max-width:980px) {
+    .hero .wrap { grid-template-columns:1fr; }
+    .fan { height:400px; order:-1; }
+    .skills, .proof, .script-row { grid-template-columns:1fr; }
+    .studio { grid-template-columns:1fr; }
+    .playlist { border-left:0; border-top:1px solid var(--line); flex-direction:row; overflow-x:auto; overflow-y:hidden; }
+    .playlist h4 { display:none; }
+    .track { grid-template-columns:1fr; min-width:170px; border-top:0; border-left:1px solid var(--line); }
+    .track img { width:100%; height:auto; aspect-ratio:16/9; }
+    .track[aria-current="true"] { box-shadow:inset 0 3px 0 var(--spark); }
+    .principles { grid-template-columns:1fr 1fr; }
+    .suit-head { grid-template-columns:1fr; }
+  }
+  @media (max-width:600px) {
+    .nav nav > a:not(.gh), .nav nav .dd:not(.apps) { display:none; }
+    .dd.apps { position:static; } .dd.apps .dd-menu { left:16px !important; right:16px !important; min-width:0 !important; top:62px !important; }
+    .nav nav { gap:16px; }
+    .hero { padding:56px 0 64px; }
+    .now { flex-direction:column; gap:2px; }
+    .now span { white-space:normal; }
+    .fan { height:300px; }
+    .fan .pcard { transform:rotate(calc(var(--rot) * .62)) translateY(var(--lift, 0)); }
+    .pcard { width:150px; height:214px; margin-left:-75px; padding:30px 12px 32px; border-radius:13px; }
+    .idx { top:11px; left:11px; } .idx.bottom { bottom:11px; right:11px; } .pcard.rev .idx { right:11px; } .pcard.rev .idx.bottom { left:11px; }
+    .idx b { font-size:11px; } .cmd { font-size:10px !important; padding:4px 6px; margin-top:8px; white-space:nowrap; } .cmd svg { display:none; }
+    .pcard .glyph svg { width:48px; height:48px; }
+    .pcard h3 { font-size:13px; }
+    .pcard p { display:none; }
+    section { padding:72px 0; }
+    .principles { grid-template-columns:1fr; }
+    .term pre { font-size:12.5px; padding:14px; }
+    .term-title { margin-right:0; }
+    .chip { font-size:12.5px; gap:10px; padding-left:12px; } .chip-act em { display:none; }
+    .hero h1 { font-size:40px; }
+  }
+  .dd-btn.is-here { color:var(--text); }
+  .dd.apps .dd-menu { left:auto; right:-16px; min-width:300px; }
+  .dd-menu a i.ic { background:none; } .dd-menu a i.ic img { width:28px; height:28px; border-radius:7px; } .dd-menu a i.mk { background:var(--card); } .dd-menu a i.mk img { width:22px; height:22px; border-radius:0; }
+  .dd-menu a[aria-current="page"] { background:var(--panel-2); box-shadow:inset 3px 0 0 var(--spark); }
+  .navlink { color:var(--muted); text-decoration:none; font-weight:600; padding:6px 10px; }
+  .navlink:hover { color:var(--text); }
+  .kw { display:grid; grid-template-columns:1.2fr .8fr; gap:44px; align-items:center; }
+  .kw .btns { justify-content:flex-start; }
+  .kw-shot img { width:100%; height:auto; border-radius:16px; box-shadow:0 30px 80px rgba(0,0,0,.5); display:block; }
+  @media (max-width: 860px) { .kw { grid-template-columns:1fr; } }
+
+  /* keepwatch page */
+  .pcard.watch { --suit:#0f766e; } .pcard.watch::before { border-color:rgba(15,118,110,.22); }
+  .fan .pcard.watch .cmd { font-size:11px !important; }
+  .btns.start { justify-content:flex-start; margin-top:0; }
+  .btn svg { width:16px; height:16px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+  .btn.ghost svg { fill:currentColor; stroke:none; }
+  .skill header .ico { color:#0f766e; }
+  .navlink.is-here { color:var(--text); }
+  .shots { display:grid; grid-template-columns:.62fr 1fr 1fr; gap:18px; align-items:start; }
+  .shots figure { margin:0; background:linear-gradient(180deg, var(--panel), var(--ink-2)); border:1px solid var(--line); border-radius:18px; padding:14px; }
+  .shots img { width:100%; height:auto; border-radius:10px; }
+  .shots figcaption { color:var(--dim); font-size:13.5px; margin:10px 2px 0; }
+  .faq { display:grid; gap:10px; max-width:860px; }
+  .faq details { background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:14px 18px; }
+  .faq summary { cursor:pointer; font-weight:650; }
+  .faq details p { color:var(--muted); margin:10px 0 2px; font-size:15.5px; }
+  .proof-note a, .lede a { color:var(--deck-2); }
+  @media (min-width:981px) { .studio .playlist { max-height:min(calc((100vw - 48px - 330px) * 9 / 16 + 50px), 518px); } }
+  @media (max-width:980px) { .shots { grid-template-columns:1fr; } }
+
+  /* perch page */
+  :root { --perch:#ff8fa6; --perch-deep:#be3455; }
+  .skill header .ico { color:var(--perch-deep); }
+  .eyebrow.beta { color:var(--perch); }
+  .badge { display:inline-block; font:700 11px/1 var(--mono); letter-spacing:.1em; text-transform:uppercase; color:var(--spark-ink); background:var(--spark); border-radius:6px; padding:4px 7px; vertical-align:middle; margin-left:8px; }
+  .hero.perch .wrap { grid-template-columns:1fr; gap:40px; }
+  .hero.perch h1 { max-width:880px; }
+  .hero.perch .sub { max-width:640px; }
+  .mark { width:56px; height:56px; margin-bottom:6px; }
+  .stage-wide { border-radius:20px; overflow:hidden; border:1px solid var(--line-2); box-shadow:0 50px 90px -40px rgba(0,0,0,.9); background:#e9ecf3; aspect-ratio:10/3; }
+  .stage-wide video { width:100%; height:100%; object-fit:cover; }
+  .petgrid { display:grid; grid-template-columns:repeat(3, 1fr); gap:18px; }
+  .pet { margin:0; background:linear-gradient(180deg, var(--panel), var(--ink-2)); border:1px solid var(--line); border-radius:18px; padding:14px; }
+  .pet img { width:100%; height:auto; border-radius:10px; aspect-ratio:1; object-fit:contain; background:#f3f4f6; }
+  .pet figcaption { margin:12px 2px 0; }
+  .pet b { display:block; font:700 16px var(--mono); }
+  .pet span { color:var(--muted); font-size:14.5px; }
+  .clips { display:grid; grid-template-columns:repeat(3, 1fr); gap:18px; }
+  .clips.two { grid-template-columns:repeat(2, 1fr); }
+  .clip { margin:0; background:linear-gradient(180deg, var(--panel), var(--ink-2)); border:1px solid var(--line); border-radius:18px; padding:14px; }
+  .clip video, .clip img { width:100%; height:auto; border-radius:10px; aspect-ratio:480/400; object-fit:cover; background:#e9ecf3; }
+  .clip figcaption { color:var(--muted); font-size:14.5px; margin:10px 2px 0; }
+  .clip figcaption b { color:var(--text); }
+  .split { display:grid; grid-template-columns:1fr 1fr; gap:44px; align-items:center; }
+  .split.rev > :first-child { order:2; }
+  .split figure { margin:0; }
+  .split img { width:100%; height:auto; border-radius:16px; box-shadow:0 30px 80px rgba(0,0,0,.5); }
+  .split figcaption { color:var(--dim); font-size:13.5px; margin:10px 2px 0; }
+  .pair { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+  .pair img { box-shadow:none; border:1px solid var(--line-2); }
+  .split .does { margin-top:14px; }
+  .split h2 { margin-top:12px; }
+  .split p.lede { margin-bottom:12px; }
+  .dl { display:grid; grid-template-columns:repeat(3, 1fr); gap:18px; text-align:left; margin-top:8px; }
+  .dl .skill { gap:12px; }
+  .dl .btn { align-self:flex-start; margin-top:auto; }
+  .dl p { margin:0; color:var(--muted); font-size:14.5px; }
+  .notice { max-width:760px; margin:0 auto 32px; text-align:left; background:var(--panel); border:1px solid var(--line-2); border-left:3px solid var(--spark); border-radius:14px; padding:14px 18px; color:var(--muted); font-size:15.5px; }
+  .notice b { color:var(--text); }
+  .untested { max-width:860px; display:grid; gap:10px; list-style:none; padding:0; margin:0; }
+  .untested li { background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:12px 18px; color:var(--muted); font-size:15.5px; }
+  .untested li b { color:var(--text); }
+  .untested li.ok { border-left:3px solid var(--ok); }
+  .untested li.warn { border-left:3px solid var(--spark); }
+  @media (max-width:980px) { .petgrid, .clips { grid-template-columns:1fr 1fr; } .split, .dl { grid-template-columns:1fr; } .split.rev > :first-child { order:0; } }
+  @media (max-width:600px) { .petgrid, .clips, .clips.two, .pair { grid-template-columns:1fr; } .stage-wide { aspect-ratio:16/7; } .pet img { aspect-ratio:1; max-height:340px; } }
+</style>
+</head>
+<body>
+
+<header class="nav" id="top">
+  <div class="wrap">
+    <a class="brand" href="/"><img src="/brand/logo-mark.svg" alt="" width="34" height="30"><span>Agent<b>SkillDeck</b></span></a>
+    <nav>
+      <a href="/#ui">UI</a>
+      <a href="/#audio">Audio</a>
+      <div class="dd apps"><button type="button" class="dd-btn is-here" aria-expanded="false" aria-haspopup="true">Apps<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3"/></svg></button><div class="dd-menu" role="menu"><a role="menuitem" href="/keepwatch/" class="app kw"><i class="ic"><img src="/keepwatch/img/icon.svg" width="28" height="28" alt=""></i><span><b>Keepwatch</b><small>Keep your Mac awake for AI agents</small></span></a><a role="menuitem" href="/perch/" class="app perch" aria-current="page"><i class="ic mk"><img src="/perch/img/mark.svg" width="22" height="22" alt=""></i><span><b>Perch</b><small>A tiny 3D pet for your screen</small></span></a></div></div>
+      <a href="#download">Download</a>
+      <a class="gh" href="https://github.com/AgentSkillDeck/perch"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<div class="hero perch">
+  <div class="wrap">
+    <div>
+      <img class="mark" src="img/mark.svg" width="56" height="56" alt="Perch logo: a round, eared pet sitting on a ledge">
+      <span class="eyebrow beta">Free desktop pet · Beta · part of AgentSkillDeck</span>
+      <h1>A tiny 3D pet that <em>lives on your screen.</em></h1>
+      <p class="sub"><b>Perch</b> is a small pet that walks along your desktop. Tap it, squish it, throw it, feed it, talk to it. It watches your coding agents and tells you when Claude Code or Codex is done, and it taps you on the shoulder when the mic or camera turns on.</p>
+      <div class="btns start">
+        <a class="btn primary" href="#download"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 21h16"/></svg>Download (beta)</a>
+        <a class="btn ghost" href="https://github.com/AgentSkillDeck/perch"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>Source on GitHub</a>
+      </div>
+      <div class="hero-meta"><span>macOS, Windows and Linux</span><span>Built with Electron and Three.js</span><span>No account, no tracking</span><span>Tested on macOS only so far</span></div>
+    </div>
+    <div class="stage-wide"><video autoplay muted loop playsinline preload="auto" poster="img/hero-poster.png" fetchpriority="high" src="media/hero.mp4" width="1280" height="384" aria-label="Perch's pets walking along a desktop ledge"></video></div>
+  </div>
+</div>
+
+<section id="pets">
+  <div class="wrap">
+    <span class="eyebrow">Nine pets</span>
+    <h2>Pick one, and rename it.</h2>
+    <p class="lede">Each pet is built in code, with its own colours, gait, voice and lines. Their moods come from needs that drift in real time: tiredness, boredom, affection, curiosity. There is no hunger, no sickness and no guilt.</p>
+    <div class="petgrid">
+      <figure class="pet"><img src="img/pet-cat.webp" width="480" height="480" loading="lazy" alt="Mochi the cat"><figcaption><b>Mochi</b><span>Cat. Slow-blinks, loafs, purrs when you rub it.</span></figcaption></figure>
+      <figure class="pet"><img src="img/pet-dog.webp" width="480" height="480" loading="lazy" alt="Biscuit the corgi"><figcaption><b>Biscuit</b><span>Corgi. Tail chase, fetch, panting after zoomies.</span></figcaption></figure>
+      <figure class="pet"><img src="img/pet-dragon.webp" width="480" height="480" loading="lazy" alt="Pip the baby dragon"><figcaption><b>Pip</b><span>Baby dragon. Sneezes fire after chilli.</span></figcaption></figure>
+      <figure class="pet"><img src="img/pet-duck.webp" width="480" height="480" loading="lazy" alt="Gerald the duck"><figcaption><b>Gerald</b><span>Duck. Adores bread, ignores fetch.</span></figcaption></figure>
+      <figure class="pet"><img src="img/pet-penguin.webp" width="480" height="480" loading="lazy" alt="Pascal the penguin"><figcaption><b>Pascal</b><span>Penguin. Waddles and belly-slides.</span></figcaption></figure>
+      <figure class="pet"><img src="img/pet-frog.webp" width="480" height="480" loading="lazy" alt="Pond the frog"><figcaption><b>Pond</b><span>Frog. Hops, croaks, snaps its tongue.</span></figcaption></figure>
+      <figure class="pet"><img src="img/pet-slime.webp" width="480" height="480" loading="lazy" alt="Blub the slime"><figcaption><b>Blub</b><span>Slime. Absorbs any treat and takes its colour.</span></figcaption></figure>
+      <figure class="pet"><img src="img/pet-bunny.webp" width="480" height="480" loading="lazy" alt="Clover the bunny"><figcaption><b>Clover</b><span>Bunny. Binkies, thumps a hind foot when wronged.</span></figcaption></figure>
+      <figure class="pet"><img src="img/pet-hamster.webp" width="480" height="480" loading="lazy" alt="Barnaby the hamster"><figcaption><b>Barnaby</b><span>Hamster. Stuffs its cheeks, runs a wheel.</span></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="tricks">
+  <div class="wrap">
+    <span class="eyebrow">Tap tricks</span>
+    <h2>Tap it. Double-tap it. See what it does.</h2>
+    <p class="lede">A tap runs the trick you chose. A double tap runs the pet's own trick: confetti, fireworks or hearts. Press and hold to squish, rub back and forth to pet, drag to throw. Every species also has moves of its own.</p>
+    <div class="clips">
+      <figure class="clip"><video muted loop playsinline preload="none" poster="img/dog-tailChase.webp" data-src="media/dog-tailChase.mp4" width="640" height="534" aria-label="The corgi chasing its tail"></video><figcaption><b>Tail chase.</b> Biscuit the corgi.</figcaption></figure>
+      <figure class="clip"><video muted loop playsinline preload="none" poster="img/penguin-bellySlide.webp" data-src="media/penguin-bellySlide.mp4" width="640" height="534" aria-label="The penguin belly-sliding"></video><figcaption><b>Belly slide.</b> Pascal the penguin.</figcaption></figure>
+      <figure class="clip"><video muted loop playsinline preload="none" poster="img/fireworks.webp" data-src="media/fireworks.mp4" width="640" height="534" aria-label="Fireworks over the pet"></video><figcaption><b>Fireworks.</b> One of thirteen tricks, with hearts, confetti, backflip, fetch, zoomies and more.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="relief">
+  <div class="wrap">
+    <span class="eyebrow">Stress relief</span>
+    <h2>Squish it, or breathe with it.</h2>
+    <p class="lede">Press and hold to squish: a jelly spring with three overshoots on release. Pet it with the cursor and it purrs, kneads, then naps. Breathe with me runs a minute of 4-7-8 breathing, and there is bubble wrap.</p>
+    <div class="clips two">
+      <figure class="clip"><video muted loop playsinline preload="none" poster="img/squish.webp" data-src="media/squish.mp4" width="640" height="534" aria-label="Squishing the pet"></video><figcaption><b>Squish.</b> Hold it long enough and you get hearts.</figcaption></figure>
+      <figure class="clip"><video muted loop playsinline preload="none" poster="img/bonk.webp" data-src="media/bonk.mp4" width="640" height="534" aria-label="Bonking the pet repeatedly"></video><figcaption><b>Bonks.</b> Keep tapping and it gets surprised, annoyed, offended, dizzy, then faints, then forgives you. Gentle mode stops at annoyed.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="feeding">
+  <div class="wrap">
+    <span class="eyebrow">Feeding</span>
+    <h2>Every pet has a favourite.</h2>
+    <p class="lede">Each species has a favourite, an okay snack and something it dislikes. The cat pushes dog kibble off the ledge, the dog buries broccoli, the duck adores bread. Everyone likes cookies. Press <code>Ctrl+Alt+T</code> to drop its favourite at the cursor. Treats never fix anything, because there is no hunger.</p>
+    <div class="clips two">
+      <figure class="clip"><video muted loop playsinline preload="none" poster="img/favourite-treat.webp" data-src="media/favourite-treat.mp4" width="640" height="534" aria-label="A pet eating its favourite treat"></video><figcaption><b>A favourite.</b> Treats fall, bounce once, and the pet runs over and chomps.</figcaption></figure>
+      <figure class="clip"><video muted loop playsinline preload="none" poster="img/food-coma.webp" data-src="media/food-coma.mp4" width="640" height="534" aria-label="A pet in a food coma"></video><figcaption><b>Food coma.</b> The fourth treat in 30 minutes puts it to sleep for a minute, then it politely declines for ten.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="chat">
+  <div class="wrap">
+    <div class="split">
+      <div>
+        <span class="eyebrow">Chat and voice</span>
+        <h2>Talk to it, if you like.</h2>
+        <p class="lede">Open a compose field under the pet and type, or press the mic and speak. Replies arrive in an iMessage-style bubble, in your system's light or dark theme. Out of the box the lines are offline and hand-written.</p>
+        <ul class="does">
+          <li>Smart replies are off by default. When on, they use an AI tool you already have: Claude Code, Codex CLI, Gemini CLI or Ollama. The model can pick what the pet says and does, and can never run anything</li>
+          <li>Voice is push-to-talk (Ctrl+Alt+Space), off by default, and recognised on your machine with Whisper. The model, about 41 MB, downloads once when you enable the mic</li>
+          <li>Taps never call a model. Only what you type or say does</li>
+          <li>Kid-safe replies are on by default</li>
+        </ul>
+      </div>
+      <figure><div class="pair"><img src="img/chat-light.webp" width="900" height="600" loading="lazy" alt="Perch chat in light mode: a reply bubble from Mochi the cat"><img src="img/chat-dark.webp" width="900" height="600" loading="lazy" alt="Perch chat in dark mode: Mochi answering 'finally fixed the bug'"></div><figcaption>Chat, in light and dark.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="agents">
+  <div class="wrap">
+    <div class="split rev">
+      <div>
+        <span class="eyebrow">Reacts to your coding agents</span>
+        <h2>It knows when Claude Code goes quiet.</h2>
+        <p class="lede">Perch recognises Claude Code, Codex, Gemini CLI, Aider, OpenCode, Goose, Amp, Cursor Agent, Qwen Code and Crush, the same list <a href="/keepwatch/">Keepwatch</a> uses. While an agent works, the pet sits and supervises. When one goes quiet after working, it hops up and tells you.</p>
+        <ul class="does">
+          <li>A "still cooking" line during long runs, at most one every 10 minutes</li>
+          <li>One celebration when the last agent exits</li>
+          <li>Reads process names, CPU and the working folder. Never files, windows or terminal output</li>
+          <li>On by default; toggle it from the tray's Agents menu</li>
+        </ul>
+      </div>
+      <figure><img src="img/agent-waiting.webp" width="900" height="693" loading="lazy" alt="Mochi the cat with a bubble: Claude went quiet. It's waiting for you. I was waiting first."><figcaption>Claude Code has stopped and is waiting for you.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="watch">
+  <div class="wrap">
+    <div class="split">
+      <div>
+        <span class="eyebrow">Privacy watch and btw</span>
+        <h2>It taps you on the shoulder when the mic turns on.</h2>
+        <p class="lede">When an app starts the microphone or camera, the pet says so, and a small red dot breathes near its head while a device stays on. In meetings it gets shy: while the camera is on or a screen share is likely, it leaves the screen and stays quiet.</p>
+        <ul class="does">
+          <li>On macOS this reads <a href="/keepwatch/">Keepwatch</a>'s status. Without Keepwatch, mic and camera watch is unavailable and the pet says so once</li>
+          <li><b>btw</b> notes are off, rare or normal: at most one every 45 minutes, for low battery, a long session, or an animal fact with a source</li>
+          <li>Quiet mode, quiet hours (22:00 to 08:00) and an interruption budget keep it from nagging</li>
+        </ul>
+      </div>
+      <figure><div class="pair"><img src="img/mic-on.webp" width="900" height="692" loading="lazy" alt="The pet saying an app has the microphone"><img src="img/recording-dot.webp" width="900" height="692" loading="lazy" alt="The pet with a small red recording dot near its head"></div><figcaption>The mic bubble, and the red dot that follows.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="custom">
+  <div class="wrap">
+    <span class="eyebrow">Custom pets</span>
+    <h2>Bring your own, as a glTF.</h2>
+    <p class="lede">A pet is a folder with a <code>pet.json</code> and a rigged <b>glTF or GLB</b> model. <code>Import pet…</code> checks the pack and names the key that is wrong. 2D sprite sheets work too. The format is in <a href="https://github.com/AgentSkillDeck/perch/blob/main/docs/PET_FORMAT.md">PET_FORMAT.md</a>, with a working example in the repo.</p>
+    <div class="proof">
+      <div class="term">
+        <div class="term-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="term-title">my-pet/pet.json</span></div>
+<pre>{
+  <span class="k">"format"</span>: <span class="s">1</span>,
+  <span class="k">"id"</span>: <span class="s">"robo-cat"</span>,
+  <span class="k">"name"</span>: <span class="s">"Robo Cat"</span>,
+  <span class="k">"type"</span>: <span class="s">"gltf"</span>,
+  <span class="k">"model"</span>: <span class="s">"pet.glb"</span>,
+  <span class="k">"clips"</span>: { <span class="k">"idle"</span>: <span class="s">"Idle"</span>, <span class="k">"walk"</span>: <span class="s">"Walk"</span> },
+  <span class="k">"quips"</span>: [<span class="s">"beep"</span>, <span class="s">"I have real bones"</span>]
+}</pre>
+      </div>
+      <div class="facts">
+        <div class="fact"><b>Two clips are enough</b><span>Only <code>idle</code> and <code>walk</code> are required. Other states fall back to them.</span></div>
+        <div class="fact"><b>Honest status</b><span>The loader is built, but no real <code>.glb</code> has been imported yet. Expect rough edges.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="privacy">
+  <div class="wrap">
+    <span class="eyebrow">What it reads</span>
+    <h2>Nothing leaves your machine.</h2>
+    <p class="lede">A pet that watches your processes should be easy to audit, so here is exactly what it does.</p>
+    <div class="principles">
+      <div class="principle"><b>No network by default</b><p>Requests happen only if you turn on smart replies or download the voice model. Both are off until you choose.</p></div>
+      <div class="principle"><b>Agent detection</b><p>Every 5 seconds it lists local processes and looks at names, arguments and CPU. It reads no files, windows or terminal output and keeps nothing on disk.</p></div>
+      <div class="principle"><b>Smart replies are opt-in</b><p>If on, the model sees the pet's name, the time, its mood, your message and the last four turns. Never your screen, files, clipboard or process list.</p></div>
+      <div class="principle"><b>One permission</b><p>Only the microphone, and only if you enable voice. A distress check runs on-device before any model call; its copy has not yet been reviewed by a crisis-support professional.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="download" class="close">
+  <div class="wrap">
+    <span class="eyebrow beta">Download</span>
+    <h2>Perch is in beta<span class="badge">Beta</span></h2>
+    <p class="lede">The first release is coming. Until it is published, these buttons open the releases page and may show nothing yet. You can build from source today.</p>
+    <div class="notice"><b>Tested on macOS only.</b> The Windows and Linux builds compile in CI but have not been run on real hardware. Installers are not code-signed, and there is no auto-update.</div>
+    <div class="dl">
+      <article class="skill">
+        <header><h3>macOS</h3></header>
+        <p>A DMG. Open it and drag Perch to Applications. The menu-bar icon holds every setting.</p>
+        <a class="btn primary" href="https://github.com/AgentSkillDeck/perch/releases/latest">Download for macOS</a>
+      </article>
+      <article class="skill">
+        <header><h3>Windows</h3></header>
+        <p>An installer (NSIS). It is not code-signed, so SmartScreen will warn. Choose <b>More info</b>, then <b>Run anyway</b>. Settings live in the notification-area icon.</p>
+        <a class="btn primary" href="https://github.com/AgentSkillDeck/perch/releases/latest">Download for Windows</a>
+      </article>
+      <article class="skill">
+        <header><h3>Linux</h3></header>
+        <p>An AppImage or a <code>.deb</code>. The AppImage needs FUSE (<code>libfuse2</code>). GNOME shows no tray icon without the AppIndicator extension; launch Perch again to open Settings. It runs under XWayland; native Wayland is unsupported.</p>
+        <a class="btn primary" href="https://github.com/AgentSkillDeck/perch/releases/latest">Download for Linux</a>
+      </article>
+    </div>
+    <p class="lede" style="margin:28px auto 0">Or build it: <a href="https://github.com/AgentSkillDeck/perch#build">instructions on GitHub</a>.</p>
+  </div>
+</section>
+
+<section id="untested">
+  <div class="wrap">
+    <span class="eyebrow">What's untested</span>
+    <h2>Read this before you trust it.</h2>
+    <p class="lede">A short list from the README. Most of it compiles and has unit tests where the logic is pure, but was not exercised on the real platform.</p>
+    <ul class="untested">
+      <li class="warn"><b>Windows and Linux:</b> nothing has been run on real hardware: click-through, tray icons, installers, login items, the process poller and the mic flow.</li>
+      <li class="warn"><b>Multi-monitor:</b> unit-tested with synthetic displays, run only on a single-display Mac.</li>
+      <li class="warn"><b>Mouse interaction:</b> tricks and reactions were verified through a demo mode and screenshots. Taps, squish, petting, treats and chat were not driven by a real mouse.</li>
+      <li class="warn"><b>Smart replies:</b> Claude Code and Codex were tested live. Gemini CLI and Ollama were not installed, so their settings come from documentation and mocks.</li>
+      <li class="warn"><b>Privacy watch:</b> parsers are tested per platform, but no real meeting was held, so the mic bubbles, red dot and shy mode were not seen live.</li>
+      <li class="warn"><b>Crisis copy:</b> not reviewed by anyone with crisis-support background.</li>
+      <li class="warn"><b>Custom pets:</b> no real <code>.glb</code> has been imported. Bunny and hamster moves were not each checked frame by frame.</li>
+      <li class="ok"><b>Not in v1:</b> perching on other apps' windows, more than one pet at once, Shimeji or GIF import, code signing, auto-update, always-on listening.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="credits">
+  <div class="wrap">
+    <span class="eyebrow">Credits</span>
+    <h2>Sounds.</h2>
+    <p class="lede">The pet sounds are real recorded clips, trimmed and loudness-matched. Nearly all are CC0 or public domain; the full list with sources is in <a href="https://github.com/AgentSkillDeck/perch/blob/main/resources/sounds/CREDITS.md">CREDITS.md</a>. One penguin chirp is CC BY 3.0 (Little Penguin, by Benchill, via Wikimedia Commons). A few clips, including the dog sneeze and pant, hamster squeaks and wheel, bunny thumps and cat lapping, were generated with ElevenLabs. Sounds are off by default.</p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Perch is part of <a href="/">AgentSkillDeck</a> · <a href="https://github.com/AgentSkillDeck/perch/releases/latest">Releases</a> · Beta</span>
+    <span><a href="https://github.com/AgentSkillDeck/perch">Source</a> · <a href="/keepwatch/">Keepwatch</a> · A <a href="https://laxsociety.github.io">Lax Society</a> project</span>
+  </div>
+</footer>
+
+<script>
+  document.querySelectorAll('.dd').forEach((d) => {
+    const btn = d.querySelector('.dd-btn');
+    const set = (open) => { d.classList.toggle('open', open); btn.setAttribute('aria-expanded', String(open)); };
+    btn.addEventListener('click', (e) => { e.stopPropagation(); const open = !d.classList.contains('open'); document.querySelectorAll('.dd.open').forEach((o) => o !== d && o.classList.remove('open')); set(open); if (open) d.querySelector('.dd-menu a').focus(); });
+    d.addEventListener('keydown', (e) => { if (e.key === 'Escape') { set(false); btn.focus(); } });
+    d.querySelectorAll('.dd-menu a').forEach((a) => a.addEventListener('click', () => set(false)));
+  });
+  document.addEventListener('click', () => document.querySelectorAll('.dd.open').forEach((d) => { d.classList.remove('open'); d.querySelector('.dd-btn').setAttribute('aria-expanded', 'false'); }));
+
+  const nav = document.querySelector('.nav');
+  addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 8), { passive: true });
+
+  // Clips below the fold load and play only when they scroll into view.
+  const clips = [...document.querySelectorAll('video[data-src]')];
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('video[autoplay]').forEach((v) => { if (still) { v.pause(); v.controls = true; } });
+  if (still) clips.forEach((v) => { v.controls = true; v.src = v.dataset.src; });
+  else if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((es) => es.forEach((e) => {
+      const v = e.target;
+      if (e.isIntersecting) { if (!v.src) v.src = v.dataset.src; v.play().catch(() => {}); }
+      else v.pause();
+    }), { rootMargin: '200px' });
+    clips.forEach((v) => io.observe(v));
+  } else clips.forEach((v) => { v.controls = true; v.src = v.dataset.src; });
+</script>
+</body>
+</html>
