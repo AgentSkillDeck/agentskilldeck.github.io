@@ -11,14 +11,14 @@
 <meta property="og:site_name" content="AgentSkillDeck">
 <meta property="og:url" content="https://agentskilldeck.github.io/perch/">
 <meta property="og:title" content="Perch: a tiny 3D pet that lives on your screen">
-<meta property="og:description" content="A free desktop pet for macOS, Windows and Linux. Nine pets, tricks, feeding, chat, and a nudge when Claude Code or Codex finishes. Beta.">
+<meta property="og:description" content="A free desktop pet for macOS, Windows and Linux. Ten pets, tricks, feeding, chat, and a nudge when Claude Code or Codex finishes. Beta.">
 <meta property="og:image" content="https://agentskilldeck.github.io/perch/img/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="The Perch logo and a line-up of its nine 3D pets">
+<meta property="og:image:alt" content="The Perch logo and a line-up of its 3D pets">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Perch: a tiny 3D pet that lives on your screen">
-<meta name="twitter:description" content="Nine 3D pets for macOS, Windows and Linux that react to Claude Code and Codex. Free. Beta.">
+<meta name="twitter:description" content="Ten 3D pets for macOS, Windows and Linux that react to Claude Code and Codex. Free. Beta.">
 <meta name="twitter:image" content="https://agentskilldeck.github.io/perch/img/og.jpg">
 <meta name="theme-color" content="#0b0f17">
 <link rel="icon" href="img/icon.svg" type="image/svg+xml">
@@ -61,7 +61,7 @@
         "@id": "https://agentskilldeck.github.io/#org"
       },
       "featureList": [
-        "Nine 3D pets with their own moves, voices and moods",
+        "Ten 3D pets with their own moves, voices and moods",
         "Tap tricks, squish, petting, bonks and a throwable pet",
         "Stress relief: breathe with me and bubble wrap",
         "Feeding with a favourite, an okay snack and a food it dislikes",
@@ -413,7 +413,7 @@
   .mark { width:56px; height:56px; margin-bottom:6px; }
   .stage-wide { border-radius:20px; overflow:hidden; border:1px solid var(--line-2); box-shadow:0 50px 90px -40px rgba(0,0,0,.9); background:#e9ecf3; aspect-ratio:10/3; }
   .stage-wide video { width:100%; height:100%; object-fit:cover; }
-  .petgrid { display:grid; grid-template-columns:repeat(3, 1fr); gap:18px; }
+  .petgrid { display:grid; grid-template-columns:repeat(5, 1fr); gap:16px; }
   .pet { margin:0; background:linear-gradient(180deg, var(--panel), var(--ink-2)); border:1px solid var(--line); border-radius:18px; padding:14px; }
   .pet img { width:100%; height:auto; border-radius:10px; aspect-ratio:1; object-fit:contain; background:#f3f4f6; }
   .pet figcaption { margin:12px 2px 0; }
@@ -488,7 +488,7 @@
 
 <section id="pets">
   <div class="wrap">
-    <span class="eyebrow">Nine pets</span>
+    <span class="eyebrow">Ten pets</span>
     <h2>Pick one, and rename it.</h2>
     <p class="lede">Each pet is built in code, with its own colours, gait, voice and lines. Their moods come from needs that drift in real time: tiredness, boredom, affection, curiosity. There is no hunger, no sickness and no guilt.</p>
     <div class="petgrid">
@@ -501,6 +501,7 @@
       <figure class="pet"><img src="img/pet-slime.webp" width="480" height="480" loading="lazy" alt="Blub the slime"><figcaption><b>Blub</b><span>Slime. Absorbs any treat and takes its colour.</span></figcaption></figure>
       <figure class="pet"><img src="img/pet-bunny.webp" width="480" height="480" loading="lazy" alt="Clover the bunny"><figcaption><b>Clover</b><span>Bunny. Binkies, thumps a hind foot when wronged.</span></figcaption></figure>
       <figure class="pet"><img src="img/pet-hamster.webp" width="480" height="480" loading="lazy" alt="Barnaby the hamster"><figcaption><b>Barnaby</b><span>Hamster. Stuffs its cheeks, runs a wheel.</span></figcaption></figure>
+      <figure class="pet"><img src="img/pet-guineapig.webp" width="480" height="480" loading="lazy" alt="Nugget the guinea pig"><figcaption><b>Nugget</b><span>Guinea pig. Wheeks for food, popcorns when happy.</span></figcaption></figure>
     </div>
   </div>
 </section>
@@ -687,7 +688,7 @@
       <li class="warn"><b>Privacy watch:</b> parsers are tested per platform, but no real meeting was held, so the mic bubbles, red dot and shy mode were not seen live.</li>
       <li class="warn"><b>Crisis copy:</b> not reviewed by anyone with crisis-support background.</li>
       <li class="warn"><b>Custom pets:</b> no real <code>.glb</code> has been imported. Bunny and hamster moves were not each checked frame by frame.</li>
-      <li class="ok"><b>Not in v1:</b> perching on other apps' windows, more than one pet at once, Shimeji or GIF import, code signing, auto-update, always-on listening.</li>
+      <li class="ok"><b>Not yet:</b> perching on other apps' windows, Shimeji or GIF import, a signed Windows installer, always-on listening.</li>
     </ul>
   </div>
 </section>
