@@ -437,7 +437,10 @@
   .split p.lede { margin-bottom:12px; }
   .dl { display:grid; grid-template-columns:repeat(3, 1fr); gap:18px; text-align:left; margin-top:8px; }
   .dl .skill { gap:12px; }
-  .dl .btn { align-self:flex-start; margin-top:auto; }
+  .dl-actions { margin-top:auto; padding-top:6px; display:flex; flex-direction:column; gap:10px; }
+  .dl-actions .btn { justify-content:center; width:100%; box-sizing:border-box; min-height:46px; }
+  .dl-actions .btn.ghost { color:var(--text, inherit); background:transparent; }
+  .dl-actions .btn.ghost:hover { border-color:var(--spark); }
   .dl p { margin:0; color:var(--muted); font-size:14.5px; }
   .notice { max-width:760px; margin:0 auto 32px; text-align:left; background:var(--panel); border:1px solid var(--line-2); border-left:3px solid var(--spark); border-radius:14px; padding:14px 18px; color:var(--muted); font-size:15.5px; }
   .notice b { color:var(--text); }
@@ -645,19 +648,26 @@
       <article class="skill">
         <header><h3>macOS</h3></header>
         <p>A DMG, signed and notarized by Apple. Open it and drag Perch to Applications. The menu-bar icon holds every setting.</p>
-        <a class="btn primary" href="https://github.com/AgentSkillDeck/perch/releases/download/v0.1.0-beta.3/Perch-0.1.0-beta.3-mac-arm64.dmg">Apple silicon (M1 and later)</a>
-        <a class="btn" href="https://github.com/AgentSkillDeck/perch/releases/download/v0.1.0-beta.3/Perch-0.1.0-beta.3-mac-x64.dmg">Intel Mac</a>
+        <div class="dl-actions">
+          <a class="btn primary" href="https://github.com/AgentSkillDeck/perch/releases/download/v0.1.0-beta.3/Perch-0.1.0-beta.3-mac-arm64.dmg">Apple silicon (M1 and later)</a>
+          <a class="btn ghost" href="https://github.com/AgentSkillDeck/perch/releases/download/v0.1.0-beta.3/Perch-0.1.0-beta.3-mac-x64.dmg">Intel Mac</a>
+        </div>
       </article>
       <article class="skill">
         <header><h3>Windows</h3></header>
         <p>An installer (NSIS). It is not code-signed, so SmartScreen will warn. Choose <b>More info</b>, then <b>Run anyway</b>. Settings live in the notification-area icon.</p>
-        <a class="btn primary" href="https://github.com/AgentSkillDeck/perch/releases/download/v0.1.0-beta.3/Perch-0.1.0-beta.3-win-x64.exe">Download for Windows</a>
+        <div class="dl-actions">
+          <a class="btn primary" href="https://github.com/AgentSkillDeck/perch/releases/download/v0.1.0-beta.3/Perch-0.1.0-beta.3-win-x64.exe">Windows (x64)</a>
+          <a class="btn ghost" href="https://github.com/AgentSkillDeck/perch/releases/download/v0.1.0-beta.3/Perch-0.1.0-beta.3-win-arm64.exe">Windows on Arm</a>
+        </div>
       </article>
       <article class="skill">
         <header><h3>Linux</h3></header>
         <p>An AppImage or a <code>.deb</code>. The AppImage needs FUSE (<code>libfuse2</code>). GNOME shows no tray icon without the AppIndicator extension; launch Perch again to open the Den. It runs under XWayland; native Wayland is unsupported.</p>
-        <a class="btn primary" href="https://github.com/AgentSkillDeck/perch/releases/download/v0.1.0-beta.3/Perch-0.1.0-beta.3-linux-x86_64.AppImage">AppImage</a>
-        <a class="btn" href="https://github.com/AgentSkillDeck/perch/releases/download/v0.1.0-beta.3/Perch-0.1.0-beta.3-linux-amd64.deb">.deb</a>
+        <div class="dl-actions">
+          <a class="btn primary" href="https://github.com/AgentSkillDeck/perch/releases/download/v0.1.0-beta.3/Perch-0.1.0-beta.3-linux-x86_64.AppImage">AppImage (x86_64)</a>
+          <a class="btn ghost" href="https://github.com/AgentSkillDeck/perch/releases/download/v0.1.0-beta.3/Perch-0.1.0-beta.3-linux-amd64.deb">.deb (Debian, Ubuntu)</a>
+        </div>
       </article>
     </div>
     <p class="lede" style="margin:28px auto 0">Or build it: <a href="https://github.com/AgentSkillDeck/perch#build">instructions on GitHub</a>.</p>
