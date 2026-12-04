@@ -3,23 +3,26 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Perch: a 3D desktop pet for macOS, Windows and Linux</title>
-<meta name="description" content="Perch is a free 3D desktop pet for macOS, Windows and Linux. Tap, feed and talk to it, and it tells you when Claude Code or Codex finishes.">
+<title>Perch: free 3D desktop pet for Mac, Windows and Linux</title>
+<meta name="description" content="Perch is a free 3D desktop pet for Mac, Windows and Linux: a cute virtual pet that walks on your screen. Tap it, throw it, feed it, chat to it.">
 <link rel="canonical" href="https://agentskilldeck.github.io/perch/">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="AgentSkillDeck">
 <meta property="og:url" content="https://agentskilldeck.github.io/perch/">
-<meta property="og:title" content="Perch: a tiny 3D pet that lives on your screen">
-<meta property="og:description" content="A free desktop pet for macOS, Windows and Linux. Ten pets, tricks, feeding, chat, and a nudge when Claude Code or Codex finishes.">
-<meta property="og:image" content="https://agentskilldeck.github.io/perch/img/og.jpg">
+<meta property="og:locale" content="en_AU">
+<meta property="og:title" content="Perch: a free 3D desktop pet for Mac, Windows and Linux">
+<meta property="og:description" content="A cute virtual pet that lives on your desktop and in your menu bar. Ten 3D pets, tricks, play-fights, and a nudge when Claude Code or Codex finishes. Free and open source.">
+<meta property="og:image" content="https://agentskilldeck.github.io/perch/img/og-perch.jpg">
+<meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="The Perch logo and a line-up of its 3D pets">
+<meta property="og:image:alt" content="Perch, a free 3D desktop pet: a corgi and a cat with hearts above them">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Perch: a tiny 3D pet that lives on your screen">
-<meta name="twitter:description" content="Ten 3D pets for macOS, Windows and Linux that react to Claude Code and Codex. Free.">
-<meta name="twitter:image" content="https://agentskilldeck.github.io/perch/img/og.jpg">
+<meta name="twitter:title" content="Perch: a free 3D desktop pet for Mac, Windows and Linux">
+<meta name="twitter:description" content="A cute virtual pet for your desktop. Tap it, throw it, feed it, and watch two pets play-fight. Free and open source.">
+<meta name="twitter:image" content="https://agentskilldeck.github.io/perch/img/og-perch.jpg">
+<meta name="twitter:image:alt" content="Perch, a free 3D desktop pet: a corgi and a cat with hearts above them">
 <meta name="theme-color" content="#0b0f17">
 <link rel="icon" href="img/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="img/icon-256.png">
@@ -33,12 +36,17 @@
       "@type": "SoftwareApplication",
       "@id": "https://agentskilldeck.github.io/perch/#app",
       "name": "Perch",
-      "description": "A tiny 3D desktop pet for macOS, Windows and Linux. It has needs and moods, reacts when Claude Code, Codex and other coding agents finish, and taps you on the shoulder when the microphone or camera turns on. Tested on macOS only so far.",
+      "description": "A free 3D desktop pet for Mac, Windows and Linux: a virtual pet that walks along your screen and lives in your menu bar, a 3D Shimeji alternative. It has needs and moods, reacts when Claude Code, Codex and other coding agents finish, and taps you on the shoulder when the microphone or camera turns on. Tested on macOS only so far.",
+      "alternateName": "Perch desktop pet",
+      "keywords": "desktop pet, virtual pet, menu bar pet, Shimeji alternative, 3D pet, desktop companion, Tamagotchi-style pet, open source",
       "applicationCategory": "LifestyleApplication",
+      "applicationSubCategory": "Desktop pet",
       "operatingSystem": "macOS, Windows, Linux",
       "softwareVersion": "0.1.1",
       "url": "https://agentskilldeck.github.io/perch/",
-      "downloadUrl": "https://github.com/AgentSkillDeck/perch/releases/tag/v0.1.1",
+      "downloadUrl": "https://github.com/AgentSkillDeck/perch/releases/latest",
+      "installUrl": "https://agentskilldeck.github.io/perch/#download",
+      "releaseNotes": "https://github.com/AgentSkillDeck/perch/releases/tag/v0.1.1",
       "license": "https://www.apache.org/licenses/LICENSE-2.0",
       "isAccessibleForFree": true,
       "offers": {
@@ -46,16 +54,29 @@
         "price": "0",
         "priceCurrency": "USD"
       },
-      "image": "https://agentskilldeck.github.io/perch/img/icon-256.png",
+      "image": [
+        "https://agentskilldeck.github.io/perch/img/og-perch.jpg",
+        "https://agentskilldeck.github.io/perch/img/icon-256.png"
+      ],
       "screenshot": [
         "https://agentskilldeck.github.io/perch/img/hero-poster.png",
+        "https://agentskilldeck.github.io/perch/img/play-fight.jpg",
+        "https://agentskilldeck.github.io/perch/img/pet-picker.jpg",
+        "https://agentskilldeck.github.io/perch/img/like-my-pet.jpg",
         "https://agentskilldeck.github.io/perch/img/chat-dark.webp",
         "https://agentskilldeck.github.io/perch/img/agent-waiting.webp",
         "https://agentskilldeck.github.io/perch/img/mic-on.webp"
       ],
       "codeRepository": "https://github.com/AgentSkillDeck/perch",
       "sameAs": [
-        "https://github.com/AgentSkillDeck/perch"
+        "https://github.com/AgentSkillDeck/perch",
+        "https://github.com/AgentSkillDeck/perch/releases"
+      ],
+      "video": [
+        { "@id": "https://agentskilldeck.github.io/perch/#video-tap-throw" },
+        { "@id": "https://agentskilldeck.github.io/perch/#video-play-fight" },
+        { "@id": "https://agentskilldeck.github.io/perch/#video-pet-picker" },
+        { "@id": "https://agentskilldeck.github.io/perch/#video-like-my-pet" }
       ],
       "publisher": {
         "@id": "https://agentskilldeck.github.io/#org"
@@ -63,6 +84,8 @@
       "featureList": [
         "Ten 3D pets with their own moves, voices and moods",
         "Tap tricks, squish, petting, bonks and a throwable pet",
+        "Two pets that play-fight, show off and make up",
+        "Make one like your own pet: colours from a photo, their ways and memories",
         "Stress relief: breathe with me and bubble wrap",
         "Feeding with a favourite, an okay snack and a food it dislikes",
         "Chat by keyboard or push-to-talk voice; offline lines by default",
@@ -71,6 +94,58 @@
         "Custom pets from a rigged glTF or GLB model",
         "No network unless you turn on smart replies or the voice model download"
       ]
+    },
+    {
+      "@type": "VideoObject",
+      "@id": "https://agentskilldeck.github.io/perch/#video-tap-throw",
+      "name": "Perch desktop pet: tap it and throw it",
+      "description": "A Perch cat being tapped, picked up and thrown across the desktop, then landing on its feet.",
+      "thumbnailUrl": "https://agentskilldeck.github.io/perch/img/tap-throw.jpg",
+      "contentUrl": "https://agentskilldeck.github.io/perch/media/tap-throw.mp4",
+      "uploadDate": "2026-12-05T00:00:00+10:00",
+      "duration": "PT12S",
+      "isFamilyFriendly": true,
+      "inLanguage": "en-AU",
+      "about": { "@id": "https://agentskilldeck.github.io/perch/#app" }
+    },
+    {
+      "@type": "VideoObject",
+      "@id": "https://agentskilldeck.github.io/perch/#video-play-fight",
+      "name": "Perch desktop pet: two pets play-fight",
+      "description": "A corgi and a cat on the desktop have a cartoon scuffle in a dust cloud, then make up with hearts.",
+      "thumbnailUrl": "https://agentskilldeck.github.io/perch/img/play-fight.jpg",
+      "contentUrl": "https://agentskilldeck.github.io/perch/media/play-fight.mp4",
+      "uploadDate": "2026-12-05T00:00:00+10:00",
+      "duration": "PT9S",
+      "isFamilyFriendly": true,
+      "inLanguage": "en-AU",
+      "about": { "@id": "https://agentskilldeck.github.io/perch/#app" }
+    },
+    {
+      "@type": "VideoObject",
+      "@id": "https://agentskilldeck.github.io/perch/#video-pet-picker",
+      "name": "Perch desktop pet: pick a pet from the menu bar",
+      "description": "The Perch menu bar panel with its grid of pet faces: the pet on the desktop turns into a corgi, a baby dragon and a frog.",
+      "thumbnailUrl": "https://agentskilldeck.github.io/perch/img/pet-picker.jpg",
+      "contentUrl": "https://agentskilldeck.github.io/perch/media/pet-picker.mp4",
+      "uploadDate": "2026-12-05T00:00:00+10:00",
+      "duration": "PT13S",
+      "isFamilyFriendly": true,
+      "inLanguage": "en-AU",
+      "about": { "@id": "https://agentskilldeck.github.io/perch/#app" }
+    },
+    {
+      "@type": "VideoObject",
+      "@id": "https://agentskilldeck.github.io/perch/#video-like-my-pet",
+      "name": "Perch desktop pet: make one like my pet",
+      "description": "Making a Perch pet like a real ginger cat: a name, colours picked from a photo, personality sliders and a favourite toy.",
+      "thumbnailUrl": "https://agentskilldeck.github.io/perch/img/like-my-pet.jpg",
+      "contentUrl": "https://agentskilldeck.github.io/perch/media/like-my-pet.mp4",
+      "uploadDate": "2026-12-05T00:00:00+10:00",
+      "duration": "PT19S",
+      "isFamilyFriendly": true,
+      "inLanguage": "en-AU",
+      "about": { "@id": "https://agentskilldeck.github.io/perch/#app" }
     },
     {
       "@type": "Organization",
@@ -425,6 +500,18 @@
   .clip video, .clip img { width:100%; height:auto; border-radius:10px; aspect-ratio:480/400; object-fit:cover; background:#e9ecf3; }
   .clip figcaption { color:var(--muted); font-size:14.5px; margin:10px 2px 0; }
   .clip figcaption b { color:var(--text); }
+  .clips.action .clip video { aspect-ratio:16/10; background:#4d6190; }
+  .yt { margin-top:56px; }
+  .yt h3 { margin:0 0 18px; font-size:22px; }
+  .yt-grid { display:grid; grid-template-columns:repeat(2, 1fr); gap:18px; }
+  .yt-item { margin:0; }
+  .yt-facade { position:relative; display:block; width:100%; aspect-ratio:16/9; padding:0; border:1px solid var(--line); border-radius:14px; overflow:hidden; background:#000; cursor:pointer; }
+  .yt-facade img { width:100%; height:100%; object-fit:cover; display:block; }
+  .yt-facade::after { content:""; position:absolute; left:50%; top:50%; width:68px; height:48px; margin:-24px 0 0 -34px; border-radius:12px; background:rgba(0,0,0,.72) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23fff' d='M8 5v14l11-7z'/%3E%3C/svg%3E") center/28px no-repeat; }
+  .yt-facade:hover::after, .yt-facade:focus-visible::after { background-color:#e62117; }
+  .yt-item iframe { width:100%; aspect-ratio:16/9; border:0; border-radius:14px; display:block; }
+  .yt-item figcaption { color:var(--muted); font-size:14.5px; margin:10px 2px 0; }
+  @media (max-width:600px) { .yt-grid { grid-template-columns:1fr; } }
   .split { display:grid; grid-template-columns:1fr 1fr; gap:44px; align-items:center; }
   .split.rev > :first-child { order:2; }
   .split figure { margin:0; }
@@ -475,7 +562,7 @@
     <div>
       <img class="mark" src="img/mark.svg" width="56" height="56" alt="Perch logo: a round, eared pet sitting on a ledge">
       <span class="eyebrow beta">Free desktop pet · part of AgentSkillDeck</span>
-      <h1>A tiny 3D pet that <em>lives on your screen.</em></h1>
+      <h1>A tiny 3D desktop pet that <em>lives on your screen.</em></h1>
       <p class="sub"><b>Perch</b> is a small pet that walks along your desktop. Tap it, squish it, throw it, feed it, talk to it. It watches your coding agents and tells you when Claude Code or Codex is done, and it taps you on the shoulder when the mic or camera turns on.</p>
       <div class="btns start">
         <a class="btn primary" href="#download"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 21h16"/></svg>Download</a>
@@ -486,6 +573,25 @@
     <div class="stage-wide"><video autoplay muted loop playsinline preload="auto" poster="img/hero-poster.png" fetchpriority="high" src="media/hero.mp4" width="1280" height="384" aria-label="Perch's pets walking along a desktop ledge"></video></div>
   </div>
 </div>
+
+<section id="in-action">
+  <div class="wrap">
+    <span class="eyebrow">In action</span>
+    <h2>See it in action.</h2>
+    <p class="lede">Perch is a desktop pet: a little virtual pet that walks along the bottom of your screen and keeps its settings in your menu bar. Think of it as a 3D Shimeji alternative, with moods of its own. Every clip below is straight from the app.</p>
+    <div class="clips two action">
+      <figure class="clip"><video autoplay muted loop playsinline preload="none" poster="img/tap-throw.jpg" width="960" height="600" aria-label="A cat being tapped, picked up and thrown across the desktop"><source data-src="media/tap-throw.webm" type="video/webm"><source data-src="media/tap-throw.mp4" type="video/mp4"></video><figcaption><b>Tap it, then throw it.</b> It tumbles, lands on its feet and carries on.</figcaption></figure>
+      <figure class="clip"><video autoplay muted loop playsinline preload="none" poster="img/play-fight.jpg" width="960" height="600" aria-label="A corgi and a cat play-fighting in a dust cloud, then making up with hearts"><source data-src="media/play-fight.webm" type="video/webm"><source data-src="media/play-fight.mp4" type="video/mp4"></video><figcaption><b>Two pets play-fight.</b> A cartoon scuffle that always ends in a make-up.</figcaption></figure>
+      <figure class="clip"><video autoplay muted loop playsinline preload="none" poster="img/pet-picker.jpg" width="960" height="600" aria-label="The menu bar panel turning the desktop pet into a corgi, a baby dragon and a frog"><source data-src="media/pet-picker.webm" type="video/webm"><source data-src="media/pet-picker.mp4" type="video/mp4"></video><figcaption><b>Pick a pet from the menu bar.</b> Ten big faces, one tap to switch.</figcaption></figure>
+      <figure class="clip"><video autoplay muted loop playsinline preload="none" poster="img/like-my-pet.jpg" width="960" height="600" aria-label="Making a pet like a real ginger cat from a photo, with personality sliders"><source data-src="media/like-my-pet.webm" type="video/webm"><source data-src="media/like-my-pet.mp4" type="video/mp4"></video><figcaption><b>Make one like your own pet.</b> Colours from a photo, their ways, their favourite toy.</figcaption></figure>
+    </div>
+    <!-- YouTube videos: filled from YT_VIDEOS in the script at the end of the page; renders nothing while that list is empty -->
+    <div class="yt" id="yt" hidden>
+      <h3>Watch on YouTube</h3>
+      <div class="yt-grid" id="yt-grid"></div>
+    </div>
+  </div>
+</section>
 
 <section id="pets">
   <div class="wrap">
@@ -744,19 +850,74 @@
   const nav = document.querySelector('.nav');
   addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 8), { passive: true });
 
-  // Clips below the fold load and play only when they scroll into view.
-  const clips = [...document.querySelectorAll('video[data-src]')];
+  // Clips below the fold load and play only when they scroll into view. A clip is either <video data-src> or a
+  // <video> with <source data-src> children (WebM first, MP4 fallback); nothing downloads before that.
+  const clips = [...document.querySelectorAll('video')].filter((v) => v.dataset.src || v.querySelector('source[data-src]'));
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  document.querySelectorAll('video[autoplay]').forEach((v) => { if (still) { v.pause(); v.controls = true; } });
-  if (still) clips.forEach((v) => { v.controls = true; v.src = v.dataset.src; });
+  const load = (v) => {
+    if (v.dataset.loaded) return;
+    v.dataset.loaded = '1';
+    const ss = v.querySelectorAll('source[data-src]');
+    if (ss.length) { ss.forEach((s) => { s.src = s.dataset.src; }); v.load(); } else v.src = v.dataset.src;
+  };
+  document.querySelectorAll('video[autoplay]').forEach((v) => { if (still) { v.autoplay = false; v.pause(); v.controls = true; } });
+  if (still) clips.forEach((v) => { v.controls = true; load(v); });
   else if ('IntersectionObserver' in window) {
     const io = new IntersectionObserver((es) => es.forEach((e) => {
       const v = e.target;
-      if (e.isIntersecting) { if (!v.src) v.src = v.dataset.src; v.play().catch(() => {}); }
+      if (e.isIntersecting) { load(v); v.play().catch(() => {}); }
       else v.pause();
     }), { rootMargin: '200px' });
     clips.forEach((v) => io.observe(v));
-  } else clips.forEach((v) => { v.controls = true; v.src = v.dataset.src; });
+  } else clips.forEach((v) => { v.controls = true; load(v); });
+
+  // YouTube: add an entry per video once it is up, and the block and its VideoObject appear. Until a visitor
+  // clicks, only the thumbnail loads (no YouTube script, no cookies); the click swaps in a youtube-nocookie player.
+  const YT_VIDEOS = [
+    // { id: 'YOUTUBE_ID', title: 'Perch in 60 seconds', description: 'A free 3D desktop pet for Mac, Windows and Linux.', uploadDate: '2026-12-12', duration: 'PT1M' },
+  ];
+  const ytOk = (id) => /^[A-Za-z0-9_-]{11}$/.test(id);
+  const ytList = YT_VIDEOS.filter((v) => v && ytOk(v.id));
+  if (ytList.length) {
+    const grid = document.getElementById('yt-grid');
+    ytList.forEach((v) => {
+      const fig = document.createElement('figure');
+      fig.className = 'yt-item';
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'yt-facade';
+      btn.setAttribute('aria-label', 'Play video: ' + v.title);
+      const img = document.createElement('img');
+      img.src = 'https://i.ytimg.com/vi/' + v.id + '/hqdefault.jpg';
+      img.alt = v.title;
+      img.loading = 'lazy';
+      img.width = 480; img.height = 360;
+      btn.append(img);
+      btn.addEventListener('click', () => {
+        const f = document.createElement('iframe');
+        f.src = 'https://www.youtube-nocookie.com/embed/' + v.id + '?autoplay=1&rel=0';
+        f.title = v.title;
+        f.allow = 'accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture';
+        f.allowFullscreen = true;
+        btn.replaceWith(f);
+      }, { once: true });
+      const cap = document.createElement('figcaption');
+      cap.textContent = v.title;
+      fig.append(btn, cap);
+      grid.append(fig);
+    });
+    document.getElementById('yt').hidden = false;
+    const ld = document.createElement('script');
+    ld.type = 'application/ld+json';
+    ld.textContent = JSON.stringify({ '@context': 'https://schema.org', '@graph': ytList.map((v) => ({
+      '@type': 'VideoObject', name: v.title, description: v.description || v.title, uploadDate: v.uploadDate,
+      ...(v.duration ? { duration: v.duration } : {}),
+      thumbnailUrl: 'https://i.ytimg.com/vi/' + v.id + '/hqdefault.jpg',
+      embedUrl: 'https://www.youtube.com/embed/' + v.id, url: 'https://www.youtube.com/watch?v=' + v.id,
+      about: { '@id': 'https://agentskilldeck.github.io/perch/#app' },
+    })) });
+    document.head.append(ld);
+  }
 </script>
 </body>
 </html>
