@@ -79,6 +79,12 @@
     .get, .stage img, .stage canvas { transition:none; }
     .get:hover { transform:none; }
   }
+  /* Self-hosted floating "Support Perch" button, styled like Ko-fi's. Plain HTML and CSS: no third-party script on this page. */
+  .support-float { position:fixed; left:16px; bottom:16px; z-index:50; display:inline-flex; align-items:center; gap:10px; padding:9px 18px 9px 9px; border-radius:999px; background:var(--spark); color:var(--spark-ink); font:700 15px/1 var(--sans); text-decoration:none; box-shadow:0 10px 24px -10px rgba(0,0,0,.7); transition:transform .15s, box-shadow .15s; }
+  .support-float:hover { transform:translateY(-2px); box-shadow:0 14px 28px -10px rgba(0,0,0,.8); }
+  .support-float i { font-style:normal; width:32px; height:32px; display:grid; place-items:center; border-radius:50%; background:#fff; font-size:17px; }
+  footer { padding-bottom:88px; }
+  @media (prefers-reduced-motion: reduce) { .support-float { transition:none; } .support-float:hover { transform:none; } }
 </style>
 </head>
 <body data-state="loading">
@@ -104,6 +110,7 @@
   </section>
 </main>
 <footer><a href="https://agentskilldeck.github.io/perch/">Perch</a> is free and open source · <a href="https://github.com/AgentSkillDeck/perch">Perch on GitHub</a> · <a href="/perch/support/">Support</a> · The pet card stays in your browser.</footer>
+<a class="support-float" href="/perch/support/"><i aria-hidden="true">☕</i>Support Perch</a>
 <noscript><p style="text-align:center;color:#a3acbd">Turn on JavaScript to meet the pet, or <a href="/perch/">get Perch</a>.</p></noscript>
 <script type="module" src="./visit.js"></script>
 </body>
