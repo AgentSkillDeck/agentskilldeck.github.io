@@ -511,6 +511,8 @@
   .yt-facade:hover::after, .yt-facade:focus-visible::after { background-color:#e62117; }
   .yt-item iframe { width:100%; aspect-ratio:16/9; border:0; border-radius:14px; display:block; }
   .yt-item figcaption { color:var(--muted); font-size:14.5px; margin:10px 2px 0; }
+  .yt-item.yt-short { max-width:300px; }
+  .yt-short .yt-facade, .yt-short iframe { aspect-ratio:9/16; }
   @media (max-width:600px) { .yt-grid { grid-template-columns:1fr; } }
   .split { display:grid; grid-template-columns:1fr 1fr; gap:44px; align-items:center; }
   .split.rev > :first-child { order:2; }
@@ -873,8 +875,10 @@
 
   // YouTube: add an entry per video once it is up, and the block and its VideoObject appear. Until a visitor
   // clicks, only the thumbnail loads (no YouTube script, no cookies); the click swaps in a youtube-nocookie player.
+  // short: true is for a vertical YouTube Short: a 9:16 box and the Short's vertical thumbnail.
   const YT_VIDEOS = [
     // { id: 'YOUTUBE_ID', title: 'Perch in 60 seconds', description: 'A free 3D desktop pet for Mac, Windows and Linux.', uploadDate: '2026-12-12', duration: 'PT1M' },
+    { id: 'x6bft1GgNC0', title: 'My Cat Supervises Claude Code', description: 'Claude works. My desktop cat takes the credit. Perch is a free, open-source 3D desktop pet that reacts when Claude Code, Codex or Gemini CLI is working.', uploadDate: '2026-12-05T10:37:38+10:00', duration: 'PT21S', short: true },
   ];
   const ytOk = (id) => /^[A-Za-z0-9_-]{11}$/.test(id);
   const ytList = YT_VIDEOS.filter((v) => v && ytOk(v.id));
@@ -882,16 +886,16 @@
     const grid = document.getElementById('yt-grid');
     ytList.forEach((v) => {
       const fig = document.createElement('figure');
-      fig.className = 'yt-item';
+      fig.className = v.short ? 'yt-item yt-short' : 'yt-item';
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'yt-facade';
       btn.setAttribute('aria-label', 'Play video: ' + v.title);
       const img = document.createElement('img');
-      img.src = 'https://i.ytimg.com/vi/' + v.id + '/hqdefault.jpg';
+      img.src = 'https://i.ytimg.com/vi/' + v.id + (v.short ? '/oar2.jpg' : '/hqdefault.jpg');
       img.alt = v.title;
       img.loading = 'lazy';
-      img.width = 480; img.height = 360;
+      if (v.short) { img.width = 1080; img.height = 1920; } else { img.width = 480; img.height = 360; }
       btn.append(img);
       btn.addEventListener('click', () => {
         const f = document.createElement('iframe');
@@ -912,8 +916,9 @@
     ld.textContent = JSON.stringify({ '@context': 'https://schema.org', '@graph': ytList.map((v) => ({
       '@type': 'VideoObject', name: v.title, description: v.description || v.title, uploadDate: v.uploadDate,
       ...(v.duration ? { duration: v.duration } : {}),
-      thumbnailUrl: 'https://i.ytimg.com/vi/' + v.id + '/hqdefault.jpg',
-      embedUrl: 'https://www.youtube.com/embed/' + v.id, url: 'https://www.youtube.com/watch?v=' + v.id,
+      thumbnailUrl: 'https://i.ytimg.com/vi/' + v.id + (v.short ? '/oar2.jpg' : '/hqdefault.jpg'),
+      embedUrl: 'https://www.youtube.com/embed/' + v.id,
+      url: v.short ? 'https://www.youtube.com/shorts/' + v.id : 'https://www.youtube.com/watch?v=' + v.id,
       about: { '@id': 'https://agentskilldeck.github.io/perch/#app' },
     })) });
     document.head.append(ld);
