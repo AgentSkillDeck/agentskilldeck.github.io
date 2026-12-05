@@ -244,6 +244,8 @@
   .btn.ghost { border:1px solid var(--line-2); }
   footer a#versions { color:var(--muted); text-decoration:none; font-family:var(--mono); font-size:13px; } footer a#versions:hover { color:var(--text); }
   footer { border-top:1px solid var(--line); padding:32px 0 48px; color:var(--dim); font-size:14px; }
+  /* Room under the footer so Ko-fi's floating button never sits on top of it. */
+  footer { padding-bottom:104px; }
   footer .wrap { display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap; }
 
   @media (max-width:980px) {
@@ -578,7 +580,7 @@
 <footer>
   <div class="wrap">
     <span>AgentSkillDeck · Apache-2.0 · <a id="versions" href="https://github.com/AgentSkillDeck/skills/blob/main/.claude-plugin/marketplace.json">ui <span data-v="ui">v0.2.1</span> · audio <span data-v="audio">v0.2.0</span></a></span>
-    <span><a href="https://agentskilldeck.github.io/perch/">Perch</a>, a free 3D desktop pet · <a href="https://github.com/AgentSkillDeck/perch">Perch on GitHub</a> · <a href="https://ko-fi.com/laxsociety">Support on Ko-fi</a></span>
+    <span><a href="https://agentskilldeck.github.io/perch/">Perch</a>, a free 3D desktop pet · <a href="https://github.com/AgentSkillDeck/perch">Perch on GitHub</a> · <a href="/perch/support/">Support</a></span>
     <span>Credits and third-party licences in <a href="https://github.com/AgentSkillDeck/skills/blob/main/NOTICE">NOTICE</a> · A <a href="https://laxsociety.github.io">Lax Society</a> project</span>
   </div>
 </footer>
@@ -644,6 +646,19 @@
     document.getElementById('studio-title').textContent = `examples/${id}/mix.mp3`;
     player.play().catch(() => {});
   }));
+</script>
+<!-- Ko-fi floating "Support Perch" button in the Perch spark colour (dark ink on amber, about 11:1 contrast). Deferred so it never blocks the page. -->
+<script src="https://storage.ko-fi.com/cdn/scripts/overlay-widget.js" defer></script>
+<script>
+  addEventListener('DOMContentLoaded', () => {
+    if (!window.kofiWidgetOverlay) return;
+    kofiWidgetOverlay.draw('laxsociety', {
+      'type': 'floating-chat',
+      'floating-chat.donateButton.text': 'Support us ☕',
+      'floating-chat.donateButton.background-color': '#ffb224',
+      'floating-chat.donateButton.text-color': '#1a1204'
+    });
+  });
 </script>
 </body>
 </html>

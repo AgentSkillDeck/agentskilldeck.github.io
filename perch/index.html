@@ -543,6 +543,9 @@
   .untested li.warn { border-left:3px solid var(--spark); }
   @media (max-width:980px) { .petgrid, .clips { grid-template-columns:1fr 1fr; } .split, .dl { grid-template-columns:1fr; } .split.rev > :first-child { order:0; } }
   @media (max-width:600px) { .petgrid, .clips, .clips.two, .pair { grid-template-columns:1fr; } .stage-wide { aspect-ratio:16/7; } .pet img { aspect-ratio:1; max-height:340px; } }
+  .support-cta { margin:20px 0 0; }
+  /* Room under the footer so Ko-fi's floating button never sits on top of it on phones. */
+  footer { padding-bottom:104px; }
 </style>
 </head>
 <body>
@@ -805,6 +808,7 @@
       </article>
     </div>
     <p class="lede" style="margin:28px auto 0">Or build it: <a href="https://github.com/AgentSkillDeck/perch#build">instructions on GitHub</a>.</p>
+    <p class="support-cta"><a class="btn ghost" href="/perch/support/"><span aria-hidden="true">☕</span> Support Perch</a></p>
   </div>
 </section>
 
@@ -927,6 +931,19 @@
     })) });
     document.head.append(ld);
   }
+</script>
+<!-- Ko-fi floating "Support Perch" button in the Perch spark colour (dark ink on amber, about 11:1 contrast). Deferred so it never blocks the page. -->
+<script src="https://storage.ko-fi.com/cdn/scripts/overlay-widget.js" defer></script>
+<script>
+  addEventListener('DOMContentLoaded', () => {
+    if (!window.kofiWidgetOverlay) return;
+    kofiWidgetOverlay.draw('laxsociety', {
+      'type': 'floating-chat',
+      'floating-chat.donateButton.text': 'Support Perch',
+      'floating-chat.donateButton.background-color': '#ffb224',
+      'floating-chat.donateButton.text-color': '#1a1204'
+    });
+  });
 </script>
 </body>
 </html>

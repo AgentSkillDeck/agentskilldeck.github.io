@@ -370,6 +370,8 @@
   .untested li.warn { border-left:3px solid var(--spark); }
   @media (max-width:980px) { .petgrid, .clips { grid-template-columns:1fr 1fr; } .split, .dl { grid-template-columns:1fr; } .split.rev > :first-child { order:0; } }
   @media (max-width:600px) { .petgrid, .clips, .clips.two, .pair { grid-template-columns:1fr; } .stage-wide { aspect-ratio:16/7; } .pet img { aspect-ratio:1; max-height:340px; } }
+  /* Room under the footer so Ko-fi's floating button never sits on top of it on phones. */
+  footer { padding-bottom:104px; }
 </style>
 <style>
   .support .ways { display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 420px)); justify-content:center; gap:18px; text-align:left; margin:8px auto 0; max-width:860px; }
@@ -385,6 +387,11 @@
   .page-hero { padding:120px 0 72px; border-top:0; text-align:center; }
   .page-hero .lede { margin:0 auto 0; }
   .page-hero img { margin:0 auto 18px; }
+  .kofi-embed { max-width:480px; margin:0 auto; background:#f9f9f9; border:1px solid var(--line-2); border-radius:18px; padding:6px; overflow:hidden; box-shadow:0 30px 60px -30px rgba(0,0,0,.8); }
+  .kofi-embed iframe { display:block; border:0; width:100%; height:712px; background:#f9f9f9; border-radius:12px; color-scheme:light; }
+  .kofi-fallback { color:var(--muted); font-size:15px; margin:18px 0 0; }
+  .kofi-fallback a { color:var(--spark); font-weight:650; }
+  .support #give .kofi-qr { margin-top:22px; }
   .kofi-qr { margin:6px 0 0; display:flex; flex-direction:column; align-items:center; gap:8px; }
   .kofi-qr img { width:140px; height:140px; background:#fff; padding:8px; border-radius:12px; }
   .kofi-qr figcaption { color:var(--dim); font-size:13.5px; }
@@ -420,23 +427,16 @@
 <section id="give" class="close">
   <div class="wrap">
     <span class="eyebrow">Give</span>
-    <h2>Tip once, or every month.</h2>
-    <p class="lede">Your support goes to Lax Society, who make Perch, Keepwatch and the Lax Society channel.</p>
-    <div class="ways">
-<!-- GitHub Sponsors card: restore when github.com/sponsors/LaxSociety is public
-      <article class="skill">
-        <header><span class="ico" aria-hidden="true">💜</span><h3>GitHub Sponsors</h3></header>
-        <p>Monthly or one-off, through your GitHub account. GitHub doesn't take a cut, so all of it goes to Perch.</p>
-        <div class="dl-actions"><a class="btn primary" href="https://github.com/sponsors/LaxSociety">Sponsor on GitHub</a></div>
-      </article>
-      -->
-      <article class="skill">
-        <header><span class="ico" aria-hidden="true">☕</span><h3>Ko-fi</h3></header>
-        <p>A one-off tip or a monthly one, by card or PayPal.</p>
-        <div class="dl-actions"><a class="btn primary" href="https://ko-fi.com/laxsociety">Buy Perch a coffee on Ko-fi</a></div>
-        <figure class="kofi-qr"><img src="/perch/img/kofi-qr.png" width="140" height="140" alt="QR code for the Lax Society Ko-fi page (ko-fi.com/laxsociety)" loading="lazy"><figcaption>Scan to support on Ko-fi</figcaption></figure>
-      </article>
+    <h2>Buy Perch a coffee.</h2>
+    <p class="lede">Every coffee keeps Perch free and brings new pets sooner.</p>
+<!-- GitHub Sponsors: restore when github.com/sponsors/LaxSociety is public
+    <p><a class="btn primary" href="https://github.com/sponsors/LaxSociety">Sponsor on GitHub</a></p>
+    -->
+    <div class="kofi-embed">
+      <iframe id="kofiframe" src="https://ko-fi.com/laxsociety/?hidefeed=true&amp;widget=true&amp;embed=true&amp;preview=true" height="712" title="Support Perch on Ko-fi (laxsociety)" loading="lazy"></iframe>
     </div>
+    <p class="kofi-fallback">Panel not showing? <a href="https://ko-fi.com/laxsociety">Support on Ko-fi</a></p>
+    <figure class="kofi-qr"><img src="/perch/img/kofi-qr.png" width="140" height="140" alt="QR code for the Lax Society Ko-fi page (ko-fi.com/laxsociety)" loading="lazy"><figcaption>Or scan to support on Ko-fi</figcaption></figure>
   </div>
 </section>
 
@@ -487,6 +487,19 @@
 
   const nav = document.querySelector('.nav');
   addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 8), { passive: true });
+</script>
+<!-- Ko-fi floating "Support Perch" button in the Perch spark colour (dark ink on amber, about 11:1 contrast). Deferred so it never blocks the page. -->
+<script src="https://storage.ko-fi.com/cdn/scripts/overlay-widget.js" defer></script>
+<script>
+  addEventListener('DOMContentLoaded', () => {
+    if (!window.kofiWidgetOverlay) return;
+    kofiWidgetOverlay.draw('laxsociety', {
+      'type': 'floating-chat',
+      'floating-chat.donateButton.text': 'Support Perch',
+      'floating-chat.donateButton.background-color': '#ffb224',
+      'floating-chat.donateButton.text-color': '#1a1204'
+    });
+  });
 </script>
 </body>
 </html>
