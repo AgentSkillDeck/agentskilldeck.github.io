@@ -12,7 +12,7 @@
 <meta property="og:url" content="https://agentskilldeck.github.io/perch/">
 <meta property="og:locale" content="en_AU">
 <meta property="og:title" content="Perch: a free 3D desktop pet for Mac, Windows and Linux">
-<meta property="og:description" content="A cute virtual pet that lives on your desktop and in your menu bar. Ten 3D pets, tricks, play-fights, and a nudge when Claude Code or Codex finishes. Free and open source.">
+<meta property="og:description" content="A cute virtual pet that lives on your desktop and in your menu bar. Twelve 3D pets, tricks, play-fights, and a nudge when Claude Code or Codex finishes. Free and open source.">
 <meta property="og:image" content="https://agentskilldeck.github.io/perch/img/og-perch.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
@@ -85,7 +85,7 @@
         "@id": "https://agentskilldeck.github.io/#org"
       },
       "featureList": [
-        "Ten 3D pets with their own moves, voices and moods",
+        "Twelve 3D pets with their own moves, voices and moods",
         "Tap tricks, squish, petting, bonks and a throwable pet",
         "Two pets that play-fight, show off and make up",
         "Make one like your own pet: colours from a photo, their ways and memories",
@@ -491,7 +491,7 @@
   .mark { width:56px; height:56px; margin-bottom:6px; }
   .stage-wide { border-radius:20px; overflow:hidden; border:1px solid var(--line-2); box-shadow:0 50px 90px -40px rgba(0,0,0,.9); background:#e9ecf3; aspect-ratio:10/3; }
   .stage-wide video { width:100%; height:100%; object-fit:cover; }
-  .petgrid { display:grid; grid-template-columns:repeat(5, 1fr); gap:16px; }
+  .petgrid { display:grid; grid-template-columns:repeat(4, 1fr); gap:16px; }
   .pet { margin:0; background:linear-gradient(180deg, var(--panel), var(--ink-2)); border:1px solid var(--line); border-radius:18px; padding:14px; }
   .pet img { width:100%; height:auto; border-radius:10px; aspect-ratio:1; object-fit:contain; background:#f3f4f6; }
   .pet figcaption { margin:12px 2px 0; }
@@ -590,7 +590,7 @@
     <div class="clips two action">
       <figure class="clip"><video autoplay muted loop playsinline preload="none" poster="img/tap-throw.jpg" width="960" height="600" aria-label="A cat being tapped, picked up and thrown across the desktop"><source data-src="media/tap-throw.webm" type="video/webm"><source data-src="media/tap-throw.mp4" type="video/mp4"></video><figcaption><b>Tap it, then throw it.</b> It tumbles, lands on its feet and carries on.</figcaption></figure>
       <figure class="clip"><video autoplay muted loop playsinline preload="none" poster="img/play-fight.jpg" width="960" height="600" aria-label="A corgi and a cat play-fighting in a dust cloud, then making up with hearts"><source data-src="media/play-fight.webm" type="video/webm"><source data-src="media/play-fight.mp4" type="video/mp4"></video><figcaption><b>Two pets play-fight.</b> A cartoon scuffle that always ends in a make-up.</figcaption></figure>
-      <figure class="clip"><video autoplay muted loop playsinline preload="none" poster="img/pet-picker.jpg" width="960" height="600" aria-label="The menu bar panel turning the desktop pet into a corgi, a baby dragon and a frog"><source data-src="media/pet-picker.webm" type="video/webm"><source data-src="media/pet-picker.mp4" type="video/mp4"></video><figcaption><b>Pick a pet from the menu bar.</b> Ten big faces, one tap to switch.</figcaption></figure>
+      <figure class="clip"><video autoplay muted loop playsinline preload="none" poster="img/pet-picker.jpg" width="960" height="600" aria-label="The menu bar panel turning the desktop pet into a corgi, a baby dragon and a frog"><source data-src="media/pet-picker.webm" type="video/webm"><source data-src="media/pet-picker.mp4" type="video/mp4"></video><figcaption><b>Pick a pet from the menu bar.</b> Big faces, one tap to switch.</figcaption></figure>
       <figure class="clip"><video autoplay muted loop playsinline preload="none" poster="img/like-my-pet.jpg" width="960" height="600" aria-label="Making a pet like a real ginger cat from a photo, with personality sliders"><source data-src="media/like-my-pet.webm" type="video/webm"><source data-src="media/like-my-pet.mp4" type="video/mp4"></video><figcaption><b>Make one like your own pet.</b> Colours from a photo, their ways, their favourite toy.</figcaption></figure>
     </div>
     <!-- YouTube videos: filled from YT_VIDEOS in the script at the end of the page; renders nothing while that list is empty -->
@@ -603,7 +603,7 @@
 
 <section id="pets">
   <div class="wrap">
-    <span class="eyebrow">Ten pets</span>
+    <span class="eyebrow">Twelve pets</span>
     <h2>Pick one, and rename it.</h2>
     <p class="lede">Each pet is built in code, with its own colours, gait, voice and lines. Their moods come from needs that drift in real time: tiredness, boredom, affection, curiosity. There is no hunger, no sickness and no guilt.</p>
     <div class="petgrid">
@@ -617,6 +617,8 @@
       <figure class="pet"><img src="img/pet-bunny.webp" width="480" height="480" loading="lazy" alt="Clover the bunny"><figcaption><b>Clover</b><span>Bunny. Binkies, thumps a hind foot when wronged.</span></figcaption></figure>
       <figure class="pet"><img src="img/pet-hamster.webp" width="480" height="480" loading="lazy" alt="Barnaby the hamster"><figcaption><b>Barnaby</b><span>Hamster. Stuffs its cheeks, runs a wheel.</span></figcaption></figure>
       <figure class="pet"><img src="img/pet-guineapig.webp" width="480" height="480" loading="lazy" alt="Nugget the guinea pig"><figcaption><b>Nugget</b><span>Guinea pig. Wheeks for food, popcorns when happy.</span></figcaption></figure>
+      <figure class="pet"><img src="img/pet-kangaroo.webp" width="480" height="480" loading="lazy" alt="Banjo the kangaroo"><figcaption><b>Banjo</b><span>Kangaroo. Hops everywhere, shadow-boxes the air.</span></figcaption></figure>
+      <figure class="pet"><img src="img/pet-lyrebird.webp" width="480" height="480" loading="lazy" alt="Echo the lyrebird"><figcaption><b>Echo</b><span>Lyrebird. A mimic: throws its tail over its head and copies sounds.</span></figcaption></figure>
     </div>
   </div>
 </section>
@@ -749,7 +751,7 @@
       <div class="principle"><b>No network by default</b><p>Requests happen only if you turn on smart replies or download the voice model. Both are off until you choose.</p></div>
       <div class="principle"><b>Agent detection</b><p>Every 5 seconds it lists local processes and looks at names, arguments and CPU. It reads no files, windows or terminal output and keeps nothing on disk.</p></div>
       <div class="principle"><b>Smart replies are opt-in</b><p>If on, the model sees the pet's name, the time, its mood, your message and the last four turns. Never your screen, files, clipboard or process list.</p></div>
-      <div class="principle"><b>One permission</b><p>Only the microphone, and only if you enable voice. A distress check runs on-device before any model call; its copy has not yet been reviewed by a crisis-support professional.</p></div>
+      <div class="principle"><b>One permission</b><p>Only the microphone, and only if you enable voice or let the lyrebird copy your voice. The lyrebird listens only while you hold it or tap Copy me (up to 5 seconds); the recording stays in memory on your computer and is never saved or sent. A distress check runs on-device before any model call; its copy has not yet been reviewed by a crisis-support professional.</p></div>
     </div>
   </div>
 </section>
@@ -834,7 +836,7 @@
   <div class="wrap">
     <span class="eyebrow">Credits</span>
     <h2>Sounds.</h2>
-    <p class="lede">The pet sounds are real recorded clips, trimmed and loudness-matched. Nearly all are CC0 or public domain; the full list with sources is in <a href="https://github.com/AgentSkillDeck/perch/blob/main/resources/sounds/CREDITS.md">CREDITS.md</a>. One penguin chirp is CC BY 3.0 (Little Penguin, by Benchill, via Wikimedia Commons). A few clips, including the dog sneeze and pant, hamster squeaks and wheel, bunny thumps and cat lapping, were generated with ElevenLabs. Sounds are off by default.</p>
+    <p class="lede">The pet sounds are real recorded clips, trimmed and loudness-matched. Nearly all are CC0 or public domain; the full list with sources is in <a href="https://github.com/AgentSkillDeck/perch/blob/main/resources/sounds/CREDITS.md">CREDITS.md</a>. One penguin chirp is CC BY 3.0 (Little Penguin, by Benchill, via Wikimedia Commons). A few clips, including the dog sneeze and pant, hamster squeaks and wheel, bunny thumps and cat lapping, were generated with ElevenLabs. The lyrebird&#8217;s calls are synthesised, with no recordings. Sounds are off by default.</p>
   </div>
 </section>
 </main>
