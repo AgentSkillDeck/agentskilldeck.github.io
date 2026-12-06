@@ -514,6 +514,8 @@
   .yt-facade::after { content:""; position:absolute; left:50%; top:50%; width:68px; height:48px; margin:-24px 0 0 -34px; border-radius:12px; background:rgba(0,0,0,.72) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23fff' d='M8 5v14l11-7z'/%3E%3C/svg%3E") center/28px no-repeat; }
   .yt-facade:hover::after, .yt-facade:focus-visible::after { background-color:#e62117; }
   .yt-item iframe { width:100%; aspect-ratio:16/9; border:0; border-radius:14px; display:block; }
+  .yt-install { margin:24px auto 28px; max-width:760px; }
+  .yt-grid.yt-one { grid-template-columns:1fr; }
   .yt-item figcaption { color:var(--muted); font-size:14.5px; margin:10px 2px 0; }
   .yt-item.yt-short { max-width:300px; }
   .yt-short .yt-facade, .yt-short iframe { aspect-ratio:9/16; }
@@ -786,6 +788,11 @@
     <span class="eyebrow beta">Download</span>
     <h2>Download Perch</h2>
     <p class="lede">Version 0.1.10: pets that stay clickable, Echo takes flight, and Banjo boxes. Free and open source (GPL-3.0). <a href="https://github.com/AgentSkillDeck/perch/releases/tag/v0.1.10">Release notes and checksums</a>.</p>
+    <!-- How to install: the long guide on YouTube, filled from YT_VIDEOS (place: 'install') -->
+    <div class="yt yt-install" id="yt-install" hidden>
+      <h3>How to install: watch the guide</h3>
+      <div class="yt-grid yt-one" id="yt-install-grid"></div>
+    </div>
     <div class="notice"><b>Tested on macOS only.</b> The Windows and Linux builds compile in CI but have not been run on real hardware. The Windows and Linux installers are not code-signed. Perch updates itself from GitHub Releases.</div>
     <div class="dl">
       <article class="skill">
@@ -893,6 +900,7 @@
   // short: true is for a vertical YouTube Short: a 9:16 box and the Short's vertical thumbnail.
   const YT_VIDEOS = [
     // { id: 'YOUTUBE_ID', title: 'Perch in 60 seconds', description: 'A free 3D desktop pet for Mac, Windows and Linux.', uploadDate: '2026-12-12', duration: 'PT1M' },
+    { id: 'wsAYhCMOGQA', title: 'Get a Free Desktop Pet That Lives on Your Screen', description: 'How to install Perch, the free, open-source 3D desktop pet, on Mac, Windows and Linux, then every feature: the menu bar and the Den, eleven pets, the Gallery, coding-agent watching, a pet from your photo and privacy.', uploadDate: '2026-12-06T05:30:08+10:00', duration: 'PT8M41S', place: 'install' },
     { id: 'lU01yrwdulE', title: 'Day 1 With a Desktop Duck', description: "Day 1 with a desktop duck: thrown, bounced off the screen edge, squeezed and tapped. Perch is a free, open-source 3D desktop pet with real sounds for every touch.", uploadDate: '2026-12-06T08:13:00+10:00', duration: 'PT22S', short: true },
     { id: 'Hs7sEoltBtg', title: "Don't Tap Your Desktop Pet 10 Times", description: 'Ten taps on a desktop cat: annoyed, offended, dizzy, then it faints. Perch is a free, open-source 3D desktop pet with real sounds for every tap.', uploadDate: '2026-12-05T12:09:00+10:00', duration: 'PT21S', short: true },
     { id: 'x6bft1GgNC0', title: 'My Cat Supervises Claude Code', description: 'Claude works. My desktop cat takes the credit. Perch is a free, open-source 3D desktop pet that reacts when Claude Code, Codex or Gemini CLI is working.', uploadDate: '2026-12-05T10:37:38+10:00', duration: 'PT21S', short: true },
@@ -925,9 +933,9 @@
       const cap = document.createElement('figcaption');
       cap.textContent = v.title;
       fig.append(btn, cap);
-      grid.append(fig);
+      if (v.place === 'install') { document.getElementById('yt-install-grid').append(fig); document.getElementById('yt-install').hidden = false; }
+      else { grid.append(fig); document.getElementById('yt').hidden = false; }
     });
-    document.getElementById('yt').hidden = false;
     const ld = document.createElement('script');
     ld.type = 'application/ld+json';
     ld.textContent = JSON.stringify({ '@context': 'https://schema.org', '@graph': ytList.map((v) => ({
