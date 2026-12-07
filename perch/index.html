@@ -96,7 +96,7 @@
         "Reacts to Claude Code, Codex, Gemini CLI, Aider, OpenCode and other agents",
         "Mic and camera watch, shy in meetings, and occasional btw infos",
         "Custom pets from a rigged glTF or GLB model",
-        "No network by default except an update check you can switch off (and a spell-check dictionary on Windows and Linux)"
+        "No network by default except an update check you can switch off"
       ]
     },
     {
@@ -186,7 +186,7 @@
           "name": "Does Perch send anything off my computer?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Nothing about you. By default Perch makes one kind of request: a check for updates with GitHub, which you can switch off in the Den. On Windows and Linux, Chromium's spell checker can also fetch a dictionary. Smart replies (an AI tool you already have), the voice model download, the pet gallery and Twitch chat use the network only if you turn them on. Detecting your coding agents reads the local process list every 5 to 30 seconds and sends nothing anywhere."
+            "text": "Nothing about you. By default Perch makes one kind of request: a check for updates with GitHub, which you can switch off in the Den. The spell checker is off, so no dictionary is downloaded. Smart replies (an AI tool you already have), the voice model download, the pet gallery and Twitch chat use the network only if you turn them on. Detecting your coding agents reads the local process list every 5 to 30 seconds and sends nothing anywhere."
           }
         },
         {
@@ -752,7 +752,7 @@
     <h2>Nothing about you leaves your machine.</h2>
     <p class="lede">A pet that watches your processes should be easy to audit, so here is exactly what it does.</p>
     <div class="principles">
-      <div class="principle"><b>One kind of request by default</b><p>A check for updates with GitHub, which you can switch off in the Den. On Windows and Linux, Chromium's spell checker can also fetch a dictionary. Smart replies, the voice model, the pet gallery and Twitch chat use the network only once you turn them on. The full list is in <a href="https://github.com/AgentSkillDeck/perch#what-perch-connects-to">What Perch connects to</a>.</p></div>
+      <div class="principle"><b>One kind of request by default</b><p>A check for updates with GitHub, which you can switch off in the Den. The spell checker is off, so no dictionary is downloaded. Smart replies, the voice model, the pet gallery and Twitch chat use the network only once you turn them on. The full list is in <a href="https://github.com/AgentSkillDeck/perch#what-perch-connects-to">What Perch connects to</a>.</p></div>
       <div class="principle"><b>Agent detection</b><p>Every 5 seconds while an agent works, and every 30 otherwise, it lists local processes and looks at names, arguments and CPU. It reads none of your files, windows or terminal output, keeps only a daily total of working time, and sends nothing. The details and the source are in <a href="https://github.com/AgentSkillDeck/perch#agent-watching-and-privacy">Agent watching and privacy</a>.</p></div>
       <div class="principle"><b>Smart replies are opt-in</b><p>If on, the model sees the pet's name and species, the time of day, its mood, the tap count, the last lines it said, your message and the last four turns. Never your screen, files, clipboard or process list.</p></div>
       <div class="principle"><b>Permissions</b><p>Only the microphone, and only if you enable voice or let the lyrebird or the cockatoo copy your voice. macOS also asks whether Perch may show notifications the first time it sends one. They listen only while you hold them or tap Listen (up to 5 seconds); the recording stays in memory on your computer and is never saved or sent. A distress check runs on-device before any model call; its copy has not yet been reviewed by a crisis-support professional.</p></div>
