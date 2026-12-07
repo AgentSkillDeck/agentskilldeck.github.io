@@ -202,7 +202,7 @@
           "name": "Does Perch work on Windows and Linux?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "The builds compile in CI, but Perch has only been run on macOS so far. Treat Windows and Linux as untested."
+            "text": "The builds pass a start-up test in CI, but Perch has only been run on macOS so far. Treat Windows and Linux as untested."
           }
         }
       ]
@@ -635,7 +635,7 @@
     <div class="clips">
       <figure class="clip"><video muted loop playsinline preload="none" poster="img/dog-tailChase.webp" data-src="media/dog-tailChase.mp4" width="640" height="534" aria-label="The corgi chasing its tail"></video><figcaption><b>Tail chase.</b> Biscuit the corgi.</figcaption></figure>
       <figure class="clip"><video muted loop playsinline preload="none" poster="img/penguin-bellySlide.webp" data-src="media/penguin-bellySlide.mp4" width="640" height="534" aria-label="The penguin belly-sliding"></video><figcaption><b>Belly slide.</b> Pascal the penguin.</figcaption></figure>
-      <figure class="clip"><video muted loop playsinline preload="none" poster="img/fireworks.webp" data-src="media/fireworks.mp4" width="640" height="534" aria-label="Fireworks over the pet"></video><figcaption><b>Fireworks.</b> One of thirteen tricks, with hearts, confetti, backflip, fetch, zoomies and more.</figcaption></figure>
+      <figure class="clip"><video muted loop playsinline preload="none" poster="img/fireworks.webp" data-src="media/fireworks.mp4" width="640" height="534" aria-label="Fireworks over the pet"></video><figcaption><b>Fireworks.</b> One of the tricks, along with hearts, confetti, backflip, fetch, zoomies and more.</figcaption></figure>
     </div>
   </div>
 </section>
@@ -674,8 +674,8 @@
         <ul class="does">
           <li>Smart replies are off by default. When on, they use an AI tool you already have: Claude Code, Codex CLI, Gemini CLI or Ollama. The model can pick what the pet says and does, and can never run anything</li>
           <li>Voice is push-to-talk (Ctrl+Alt+Space), off by default, and recognised on your machine with Whisper. The model, about 41 MB, downloads once when you enable the mic</li>
-          <li>Taps never call a model. Only what you type or say does</li>
-          <li>Kid-safe replies are on by default</li>
+          <li>Taps never call a model. A live call happens only when you type or speak; with smart replies on, a few spare lines are also written in the background</li>
+          <li>Kid-safe replies are a switch in the Den, off by default</li>
         </ul>
       </div>
       <figure><div class="pair"><img src="img/chat-light.webp" width="900" height="600" loading="lazy" alt="Perch chat in light mode: a reply bubble from Mochi the cat"><img src="img/chat-dark.webp" width="900" height="600" loading="lazy" alt="Perch chat in dark mode: Mochi answering 'finally fixed the bug'"></div><figcaption>Chat, in light and dark.</figcaption></figure>
@@ -752,10 +752,10 @@
     <h2>Nothing about you leaves your machine.</h2>
     <p class="lede">A pet that watches your processes should be easy to audit, so here is exactly what it does.</p>
     <div class="principles">
-      <div class="principle"><b>One request by default</b><p>A check for updates with GitHub, which you can switch off in the Den. On Windows and Linux, Chromium's spell checker can also fetch a dictionary. Smart replies, the voice model, the pet gallery and Twitch chat use the network only once you turn them on. The full list is in <a href="https://github.com/AgentSkillDeck/perch#what-perch-connects-to">What Perch connects to</a>.</p></div>
+      <div class="principle"><b>One kind of request by default</b><p>A check for updates with GitHub, which you can switch off in the Den. On Windows and Linux, Chromium's spell checker can also fetch a dictionary. Smart replies, the voice model, the pet gallery and Twitch chat use the network only once you turn them on. The full list is in <a href="https://github.com/AgentSkillDeck/perch#what-perch-connects-to">What Perch connects to</a>.</p></div>
       <div class="principle"><b>Agent detection</b><p>Every 5 seconds while an agent works, and every 30 otherwise, it lists local processes and looks at names, arguments and CPU. It reads none of your files, windows or terminal output, keeps only a daily total of working time, and sends nothing. The details and the source are in <a href="https://github.com/AgentSkillDeck/perch#agent-watching-and-privacy">Agent watching and privacy</a>.</p></div>
-      <div class="principle"><b>Smart replies are opt-in</b><p>If on, the model sees the pet's name, the time, its mood, your message and the last four turns. Never your screen, files, clipboard or process list.</p></div>
-      <div class="principle"><b>One permission</b><p>Only the microphone, and only if you enable voice or let the lyrebird or the cockatoo copy your voice. They listen only while you hold them or tap Listen (up to 5 seconds); the recording stays in memory on your computer and is never saved or sent. A distress check runs on-device before any model call; its copy has not yet been reviewed by a crisis-support professional.</p></div>
+      <div class="principle"><b>Smart replies are opt-in</b><p>If on, the model sees the pet's name and species, the time of day, its mood, the tap count, the last lines it said, your message and the last four turns. Never your screen, files, clipboard or process list.</p></div>
+      <div class="principle"><b>Permissions</b><p>Only the microphone, and only if you enable voice or let the lyrebird or the cockatoo copy your voice. macOS also asks whether Perch may show notifications the first time it sends one. They listen only while you hold them or tap Listen (up to 5 seconds); the recording stays in memory on your computer and is never saved or sent. A distress check runs on-device before any model call; its copy has not yet been reviewed by a crisis-support professional.</p></div>
     </div>
   </div>
 </section>
@@ -770,7 +770,7 @@
       <li><b>Coats and markings:</b> nine cat coats (tabby, tortie, tuxedo, calico, colourpoint and more), a long-hair switch, and a little brush to paint on your pet's own patches.</li>
       <li><b>Their real days:</b> set your pet's birthday and gotcha day for a party hat and confetti. For a pet who has died, a quiet day to remember them, with a soft glow and no party.</li>
       <li><b>Every species has its own ways:</b> the duck flies, the dragon glides across your screen, the dog comes for attention, and two pets play-fight and show off</li>
-      <li><b>Wardrobe:</b> every few days your pet finds an accessory for you, 13 in all</li>
+      <li><b>Wardrobe:</b> every few days your pet finds an accessory for you, 24 in all</li>
       <li><b>Seasons:</b> birthdays, Halloween, winter snow, festive lights, and now Christmas and New Year with a midnight countdown</li>
       <li><b>Photos and clips</b> of your pet, kept in a Scrapbook with a shareable year card</li>
       <li><b>Desk friends:</b> send your pet to a friend as a card, and it visits their desk for a while</li>
@@ -791,7 +791,7 @@
       <h3>How to install: watch the guide</h3>
       <div class="yt-grid yt-one" id="yt-install-grid"></div>
     </div>
-    <div class="notice"><b>Tested on macOS only.</b> The Windows and Linux builds pass a start-up test in CI but have not been run on real hardware. The Windows and Linux installers are not code-signed. Perch updates itself from GitHub Releases. Each download is between 100 and 150 MB (the Apple silicon DMG is 138 MB).</div>
+    <div class="notice"><b>Tested on macOS only.</b> The Windows and Linux builds pass a start-up test in CI but have not been run on real hardware. The Windows and Linux installers are not code-signed. Perch updates itself from GitHub Releases (the .deb only tells you when a new version is out). Each download is between 100 and 150 MB (the Apple silicon DMG is 138 MB).</div>
     <div class="dl">
       <article class="skill">
         <header><h3>macOS</h3></header>
@@ -847,7 +847,7 @@
   <div class="wrap">
     <span class="eyebrow">Credits</span>
     <h2>Sounds.</h2>
-    <p class="lede">The pet sounds are real recorded clips, trimmed and loudness-matched. Nearly all are CC0 or public domain; the full list with sources is in <a href="https://github.com/AgentSkillDeck/perch/blob/main/resources/sounds/CREDITS.md">CREDITS.md</a>. One penguin chirp is CC BY 3.0 (Little Penguin, by Benchill, via Wikimedia Commons). A few clips, including the dog sneeze and pant, hamster squeaks and wheel, bunny thumps and cat lapping, were generated with ElevenLabs. The lyrebird&#8217;s and the cockatoo&#8217;s calls are synthesised, with no recordings. Sounds are off by default.</p>
+    <p class="lede">The pet sounds are real recorded clips, trimmed and loudness-matched. Nearly all are CC0 or public domain; the full list with sources is in <a href="https://github.com/AgentSkillDeck/perch/blob/main/resources/sounds/CREDITS.md">CREDITS.md</a>. One penguin chirp is CC BY 3.0 (Little Penguin, by Benchill, via Wikimedia Commons). A few clips, including the dog sneeze and pant, hamster squeaks and wheel, bunny thumps and cat lapping, were generated with ElevenLabs. The lyrebird&#8217;s and the cockatoo&#8217;s calls are synthesised, with no recordings. Sounds are on by default, and the tray menu turns them off.</p>
   </div>
 </section>
 </main>
