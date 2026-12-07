@@ -96,7 +96,7 @@
         "Reacts to Claude Code, Codex, Gemini CLI, Aider, OpenCode and other agents",
         "Mic and camera watch, shy in meetings, and occasional btw infos",
         "Custom pets from a rigged glTF or GLB model",
-        "No network unless you turn on smart replies or the voice model download"
+        "No network by default except an update check you can switch off"
       ]
     },
     {
@@ -186,7 +186,7 @@
           "name": "Does Perch send anything off my computer?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Not by default. Perch makes no network requests unless you turn on smart replies, which use an AI tool you already have, or download the local voice model once. Detecting your coding agents reads the local process list every 5 to 30 seconds and sends nothing anywhere."
+            "text": "Nothing about you. By default Perch makes one kind of request: a check for updates with GitHub, which you can switch off in the Den. Smart replies (an AI tool you already have), the voice model download, the pet gallery and Twitch chat use the network only if you turn them on. Detecting your coding agents reads the local process list every 5 to 30 seconds and sends nothing anywhere."
           }
         },
         {
@@ -194,7 +194,7 @@
           "name": "Which coding agents does Perch notice?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Claude Code, Codex, Gemini CLI, Aider, OpenCode, Goose, Amp, Cursor Agent, Qwen Code and Crush. It looks at process names, arguments and CPU, and where readable the working folder."
+            "text": "Claude Code, Codex, Gemini CLI, Aider, OpenCode, Goose, Amp, Cursor Agent, Qwen Code and Crush. It looks at process names, arguments and CPU, and where readable the path of the working folder. It reads none of your files."
           }
         },
         {
@@ -547,8 +547,6 @@
   @media (max-width:980px) { .petgrid, .clips { grid-template-columns:1fr 1fr; } .split, .dl { grid-template-columns:1fr; } .split.rev > :first-child { order:0; } }
   @media (max-width:600px) { .petgrid, .clips, .clips.two, .pair { grid-template-columns:1fr; } .stage-wide { aspect-ratio:16/7; } .pet img { aspect-ratio:1; max-height:340px; } }
   .support-cta { margin:20px 0 0; }
-  /* Room under the footer so Ko-fi's floating button never sits on top of it on phones. */
-  footer { padding-bottom:104px; }
 </style>
 </head>
 <body>
@@ -695,7 +693,7 @@
         <ul class="does">
           <li>A "still cooking" line during long runs, at most one every 10 minutes</li>
           <li>One celebration when the last agent exits</li>
-          <li>Reads process names, CPU and the working folder. Never files, windows or terminal output</li>
+          <li>Reads process names, arguments, CPU and the path of the working folder. Never your files, windows or terminal output</li>
           <li>On by default; toggle it from the tray's Agents menu</li>
         </ul>
       </div>
@@ -751,11 +749,11 @@
 <section id="privacy">
   <div class="wrap">
     <span class="eyebrow">What it reads</span>
-    <h2>Nothing leaves your machine.</h2>
+    <h2>Nothing about you leaves your machine.</h2>
     <p class="lede">A pet that watches your processes should be easy to audit, so here is exactly what it does.</p>
     <div class="principles">
-      <div class="principle"><b>No network by default</b><p>Requests happen only if you turn on smart replies or download the voice model. Both are off until you choose.</p></div>
-      <div class="principle"><b>Agent detection</b><p>Every 5 seconds it lists local processes and looks at names, arguments and CPU. It reads no files, windows or terminal output and keeps nothing on disk.</p></div>
+      <div class="principle"><b>One request by default</b><p>A check for updates with GitHub, which you can switch off in the Den. On Windows and Linux, Chromium's spell checker also fetches a dictionary. Smart replies, the voice model, the pet gallery and Twitch chat use the network only once you turn them on. The full list is in <a href="https://github.com/AgentSkillDeck/perch#what-perch-connects-to">What Perch connects to</a>.</p></div>
+      <div class="principle"><b>Agent detection</b><p>Every 5 seconds while an agent works, and every 30 otherwise, it lists local processes and looks at names, arguments and CPU. It reads none of your files, windows or terminal output, keeps only a daily total of working time, and sends nothing. The details and the source are in <a href="https://github.com/AgentSkillDeck/perch#agent-watching-and-privacy">Agent watching and privacy</a>.</p></div>
       <div class="principle"><b>Smart replies are opt-in</b><p>If on, the model sees the pet's name, the time, its mood, your message and the last four turns. Never your screen, files, clipboard or process list.</p></div>
       <div class="principle"><b>One permission</b><p>Only the microphone, and only if you enable voice or let the lyrebird or the cockatoo copy your voice. They listen only while you hold them or tap Listen (up to 5 seconds); the recording stays in memory on your computer and is never saved or sent. A distress check runs on-device before any model call; its copy has not yet been reviewed by a crisis-support professional.</p></div>
     </div>
@@ -764,9 +762,9 @@
 
 <section id="whats-new">
   <div class="wrap">
-    <span class="eyebrow">What's new in 0.1.0</span>
+    <span class="eyebrow">What's new</span>
     <h2>More to do with your pet.</h2>
-    <p class="lede">The highlights since the early betas. Everything is free, every pet included. Full list in the <a href="https://github.com/AgentSkillDeck/perch/releases/tag/v0.1.0">release notes</a>.</p>
+    <p class="lede">The highlights since the early betas. Everything is free, every pet included. Full list in the <a href="https://github.com/AgentSkillDeck/perch/releases">release notes</a>.</p>
     <ul class="does">
       <li><b>Make one like your own pet:</b> their colours from a photo, their ways, and the little things they did. Gentle "Remember them" mode for a pet that's gone. All on your computer.</li>
       <li><b>Coats and markings:</b> nine cat coats (tabby, tortie, tuxedo, calico, colourpoint and more), a long-hair switch, and a little brush to paint on your pet's own patches.</li>
@@ -793,11 +791,11 @@
       <h3>How to install: watch the guide</h3>
       <div class="yt-grid yt-one" id="yt-install-grid"></div>
     </div>
-    <div class="notice"><b>Tested on macOS only.</b> The Windows and Linux builds compile in CI but have not been run on real hardware. The Windows and Linux installers are not code-signed. Perch updates itself from GitHub Releases.</div>
+    <div class="notice"><b>Tested on macOS only.</b> The Windows and Linux builds pass a start-up test in CI but have not been run on real hardware. The Windows and Linux installers are not code-signed. Perch updates itself from GitHub Releases. Each download is between 100 and 150 MB (the Apple silicon DMG is 138 MB).</div>
     <div class="dl">
       <article class="skill">
         <header><h3>macOS</h3></header>
-        <p>A DMG, signed and notarized by Apple. Open it and drag Perch to Applications. The menu-bar icon holds every setting.</p>
+        <p>A DMG, signed and notarised by Apple. Open it and drag Perch to Applications. The menu-bar icon holds every setting.</p>
         <div class="dl-actions">
           <a class="btn primary" href="https://github.com/AgentSkillDeck/perch/releases/download/v0.1.16/Perch-0.1.16-mac-arm64.dmg">Apple silicon (M1 and later)</a>
           <a class="btn ghost" href="https://github.com/AgentSkillDeck/perch/releases/download/v0.1.16/Perch-0.1.16-mac-x64.dmg">Intel Mac</a>
@@ -831,15 +829,15 @@
   <div class="wrap">
     <span class="eyebrow">What's untested</span>
     <h2>Read this before you trust it.</h2>
-    <p class="lede">A short list from the README. Most of it compiles and has unit tests where the logic is pure, but was not exercised on the real platform.</p>
+    <p class="lede">A short list from the README. Most of it compiles and has unit tests where the logic is pure, but has not been tried on the real platform.</p>
     <ul class="untested">
-      <li class="warn"><b>Windows and Linux:</b> nothing has been run on real hardware: click-through, tray icons, installers, login items, the process poller and the mic flow.</li>
+      <li class="warn"><b>Windows and Linux:</b> not yet run on real hardware. CI starts the packaged app and checks that the pet's window loads; click-through, tray icons, installers, login items, the process poller and the mic flow are untried.</li>
       <li class="warn"><b>Multi-monitor:</b> unit-tested with synthetic displays, run only on a single-display Mac.</li>
-      <li class="warn"><b>Mouse interaction:</b> tricks and reactions were verified through a demo mode and screenshots. Taps, squish, petting, treats and chat were not driven by a real mouse.</li>
-      <li class="warn"><b>Smart replies:</b> Claude Code and Codex were tested live. Gemini CLI and Ollama were not installed, so their settings come from documentation and mocks.</li>
-      <li class="warn"><b>Privacy watch:</b> parsers are tested per platform, but no real meeting was held, so the mic bubbles, red dot and shy mode were not seen live.</li>
+      <li class="warn"><b>Mouse interaction:</b> tricks and reactions are checked through a demo mode and screenshots. Taps, squish, petting, treats and chat have no automated test with a real mouse.</li>
+      <li class="warn"><b>Smart replies:</b> Claude Code and Codex are tested with live calls. Gemini CLI and Ollama are not yet tested live; their settings come from documentation and mocks.</li>
+      <li class="warn"><b>Privacy watch:</b> parsers are tested per platform, but not yet in a real meeting, so the mic bubbles, red dot and shy mode have not been seen live.</li>
       <li class="warn"><b>Crisis copy:</b> not reviewed by anyone with crisis-support background.</li>
-      <li class="warn"><b>Custom pets:</b> no real <code>.glb</code> has been imported. Bunny and hamster moves were not each checked frame by frame.</li>
+      <li class="warn"><b>Custom pets:</b> not yet tested with a real <code>.glb</code>. Bunny and hamster moves have not each been checked frame by frame.</li>
       <li class="ok"><b>Not yet:</b> GIF import, a signed Windows installer, always-on listening.</li>
     </ul>
   </div>
@@ -948,19 +946,6 @@
     })) });
     document.head.append(ld);
   }
-</script>
-<!-- Ko-fi floating "Support Perch" button in the Perch spark colour (dark ink on amber, about 11:1 contrast). Deferred so it never blocks the page. -->
-<script src="https://storage.ko-fi.com/cdn/scripts/overlay-widget.js" defer></script>
-<script>
-  addEventListener('DOMContentLoaded', () => {
-    if (!window.kofiWidgetOverlay) return;
-    kofiWidgetOverlay.draw('laxsociety', {
-      'type': 'floating-chat',
-      'floating-chat.donateButton.text': 'Support Perch',
-      'floating-chat.donateButton.background-color': '#ffb224',
-      'floating-chat.donateButton.text-color': '#1a1204'
-    });
-  });
 </script>
 </body>
 </html>
