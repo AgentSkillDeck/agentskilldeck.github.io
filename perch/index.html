@@ -42,11 +42,11 @@
       "applicationCategory": "LifestyleApplication",
       "applicationSubCategory": "Desktop pet",
       "operatingSystem": "macOS, Windows, Linux",
-      "softwareVersion": "0.1.16",
+      "softwareVersion": "0.1.17",
       "url": "https://agentskilldeck.github.io/perch/",
       "downloadUrl": "https://github.com/AgentSkillDeck/perch/releases/latest",
       "installUrl": "https://agentskilldeck.github.io/perch/#download",
-      "releaseNotes": "https://github.com/AgentSkillDeck/perch/releases/tag/v0.1.16",
+      "releaseNotes": "https://github.com/AgentSkillDeck/perch/releases/tag/v0.1.17",
       "license": "https://www.gnu.org/licenses/gpl-3.0.html",
       "isAccessibleForFree": true,
       "offers": {
@@ -96,7 +96,7 @@
         "Reacts to Claude Code, Codex, Gemini CLI, Aider, OpenCode and other agents",
         "Mic and camera watch, shy in meetings, and occasional btw infos",
         "Custom pets from a rigged glTF or GLB model",
-        "No network by default except an update check you can switch off (and a spell-check dictionary on Windows and Linux)"
+        "No network by default except an update check you can switch off"
       ]
     },
     {
@@ -186,7 +186,7 @@
           "name": "Does Perch send anything off my computer?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Nothing about you. By default Perch makes one kind of request: a check for updates with GitHub, which you can switch off in the Den. On Windows and Linux, Chromium's spell checker can also fetch a dictionary. Smart replies (an AI tool you already have), the voice model download, the pet gallery and Twitch chat use the network only if you turn them on. Detecting your coding agents reads the local process list every 5 to 30 seconds and sends nothing anywhere."
+            "text": "Nothing about you. By default Perch makes one kind of request: a check for updates with GitHub, which you can switch off in the Den. The spell checker is off, so no dictionary is downloaded. Smart replies (an AI tool you already have), the voice model download, the pet gallery and Twitch chat use the network only if you turn them on. Detecting your coding agents reads the local process list every 5 to 30 seconds and sends nothing anywhere."
           }
         },
         {
@@ -752,7 +752,7 @@
     <h2>Nothing about you leaves your machine.</h2>
     <p class="lede">A pet that watches your processes should be easy to audit, so here is exactly what it does.</p>
     <div class="principles">
-      <div class="principle"><b>One kind of request by default</b><p>A check for updates with GitHub, which you can switch off in the Den. On Windows and Linux, Chromium's spell checker can also fetch a dictionary. Smart replies, the voice model, the pet gallery and Twitch chat use the network only once you turn them on. The full list is in <a href="https://github.com/AgentSkillDeck/perch#what-perch-connects-to">What Perch connects to</a>.</p></div>
+      <div class="principle"><b>One kind of request by default</b><p>A check for updates with GitHub, which you can switch off in the Den. The spell checker is off, so no dictionary is downloaded. Smart replies, the voice model, the pet gallery and Twitch chat use the network only once you turn them on. The full list is in <a href="https://github.com/AgentSkillDeck/perch#what-perch-connects-to">What Perch connects to</a>.</p></div>
       <div class="principle"><b>Agent detection</b><p>Every 5 seconds while an agent works, and every 30 otherwise, it lists local processes and looks at names, arguments and CPU. It reads none of your files, windows or terminal output, keeps only a daily total of working time, and sends nothing. The details and the source are in <a href="https://github.com/AgentSkillDeck/perch#agent-watching-and-privacy">Agent watching and privacy</a>.</p></div>
       <div class="principle"><b>Smart replies are opt-in</b><p>If on, the model sees the pet's name and species, the time of day, its mood, the tap count, the last lines it said, your message and the last four turns. Never your screen, files, clipboard or process list.</p></div>
       <div class="principle"><b>Permissions</b><p>Only the microphone, and only if you enable voice or let the lyrebird or the cockatoo copy your voice. macOS also asks whether Perch may show notifications the first time it sends one. They listen only while you hold them or tap Listen (up to 5 seconds); the recording stays in memory on your computer and is never saved or sent. A distress check runs on-device before any model call; its copy has not yet been reviewed by a crisis-support professional.</p></div>
@@ -785,7 +785,7 @@
   <div class="wrap">
     <span class="eyebrow beta">Download</span>
     <h2>Download Perch</h2>
-    <p class="lede">Version 0.1.16: updates arrive even in Low Power Mode or with Quiet on, and hats fit every pet. Free and open source (GPL-3.0). <a href="https://github.com/AgentSkillDeck/perch/releases/tag/v0.1.16">Release notes and checksums</a>.</p>
+    <p class="lede">Version 0.1.17: Twitch viewers can send their own little pet to visit your stream, and no spell-check dictionary is downloaded. Free and open source (GPL-3.0). <a href="https://github.com/AgentSkillDeck/perch/releases/tag/v0.1.17">Release notes and checksums</a>.</p>
     <!-- How to install: the long guide on YouTube, filled from YT_VIDEOS (place: 'install') -->
     <div class="yt yt-install" id="yt-install" hidden>
       <h3>How to install: watch the guide</h3>
@@ -797,26 +797,26 @@
         <header><h3>macOS</h3></header>
         <p>A DMG, signed and notarised by Apple. Open it and drag Perch to Applications. The menu-bar icon holds every setting.</p>
         <div class="dl-actions">
-          <a class="btn primary" href="https://github.com/AgentSkillDeck/perch/releases/download/v0.1.16/Perch-0.1.16-mac-arm64.dmg">Apple silicon (M1 and later)</a>
-          <a class="btn ghost" href="https://github.com/AgentSkillDeck/perch/releases/download/v0.1.16/Perch-0.1.16-mac-x64.dmg">Intel Mac</a>
+          <a class="btn primary" href="https://github.com/AgentSkillDeck/perch/releases/download/v0.1.17/Perch-0.1.17-mac-arm64.dmg">Apple silicon (M1 and later)</a>
+          <a class="btn ghost" href="https://github.com/AgentSkillDeck/perch/releases/download/v0.1.17/Perch-0.1.17-mac-x64.dmg">Intel Mac</a>
         </div>
       </article>
       <article class="skill">
         <header><h3>Windows</h3></header>
         <p>An installer (NSIS). It is not code-signed, so SmartScreen will warn. Choose <b>More info</b>, then <b>Run anyway</b>. Settings live in the notification-area icon.</p>
         <div class="dl-actions">
-          <a class="btn primary" href="https://github.com/AgentSkillDeck/perch/releases/download/v0.1.16/Perch-0.1.16-win-x64.exe">Windows (x64)</a>
-          <a class="btn ghost" href="https://github.com/AgentSkillDeck/perch/releases/download/v0.1.16/Perch-0.1.16-win-arm64.exe">Windows on Arm</a>
+          <a class="btn primary" href="https://github.com/AgentSkillDeck/perch/releases/download/v0.1.17/Perch-0.1.17-win-x64.exe">Windows (x64)</a>
+          <a class="btn ghost" href="https://github.com/AgentSkillDeck/perch/releases/download/v0.1.17/Perch-0.1.17-win-arm64.exe">Windows on Arm</a>
         </div>
       </article>
       <article class="skill">
         <header><h3>Linux</h3></header>
         <p>An AppImage or a <code>.deb</code>. The AppImage needs FUSE (<code>libfuse2</code>). GNOME shows no tray icon without the AppIndicator extension; launch Perch again to open the Den. It runs under XWayland; native Wayland is unsupported.</p>
         <div class="dl-actions">
-          <a class="btn primary" href="https://github.com/AgentSkillDeck/perch/releases/download/v0.1.16/Perch-0.1.16-linux-x86_64.AppImage">AppImage (x86_64)</a>
-          <a class="btn ghost" href="https://github.com/AgentSkillDeck/perch/releases/download/v0.1.16/Perch-0.1.16-linux-amd64.deb">.deb (Debian, Ubuntu)</a>
-          <a class="btn ghost" href="https://github.com/AgentSkillDeck/perch/releases/download/v0.1.16/Perch-0.1.16-linux-arm64.AppImage">AppImage (arm64)</a>
-          <a class="btn ghost" href="https://github.com/AgentSkillDeck/perch/releases/download/v0.1.16/Perch-0.1.16-linux-arm64.deb">.deb (arm64)</a>
+          <a class="btn primary" href="https://github.com/AgentSkillDeck/perch/releases/download/v0.1.17/Perch-0.1.17-linux-x86_64.AppImage">AppImage (x86_64)</a>
+          <a class="btn ghost" href="https://github.com/AgentSkillDeck/perch/releases/download/v0.1.17/Perch-0.1.17-linux-amd64.deb">.deb (Debian, Ubuntu)</a>
+          <a class="btn ghost" href="https://github.com/AgentSkillDeck/perch/releases/download/v0.1.17/Perch-0.1.17-linux-arm64.AppImage">AppImage (arm64)</a>
+          <a class="btn ghost" href="https://github.com/AgentSkillDeck/perch/releases/download/v0.1.17/Perch-0.1.17-linux-arm64.deb">.deb (arm64)</a>
         </div>
       </article>
     </div>
